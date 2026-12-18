@@ -5,318 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1455a0">
 <title>SALMA | Branch Inventory</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-    --blue: #1455a0;
-    --blue2: #0d3970;
-    --light: #f3f7fc;
-    --white: #fff;
-    --text: #1d2939;
-    --muted: #667085;
-    --border: #e4eaf2;
-    --green: #16834a;
-    --red: #d92d20;
-    --orange: #c77a10;
+:root{
+    --blue:#1455a0;--blue2:#0d3970;--light:#f3f7fc;
+    --white:#fff;--text:#1d2939;--muted:#667085;
+    --border:#e4eaf2;--green:#16834a;--red:#d92d20;
+    --orange:#c77a10;
+}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:var(--light);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:none}
+header{
+    background:linear-gradient(120deg,var(--blue2),var(--blue));
+    color:white;padding:18px 5%;display:flex;align-items:center;
+    justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:12px;padding:4px}
+.brand h2{margin:0;font-size:21px}
+.brand small{opacity:.8}
+.container{width:min(1100px,94%);margin:25px auto}
+.card{
+    background:white;padding:22px;border-radius:16px;margin-bottom:20px;
+    border:1px solid var(--border);box-shadow:0 3px 15px #102f5010
+}
+h2,h3{margin-top:0}
+input,textarea,select{
+    width:100%;padding:12px;border:1px solid var(--border);
+    border-radius:9px;margin-top:7px;outline:none;background:white
+}
+input:focus,textarea:focus{border-color:var(--blue)}
+label{display:block;font-weight:bold;margin-top:14px;font-size:14px}
+.btn{padding:12px 18px;border-radius:9px;background:var(--blue);color:white;font-weight:bold;margin-top:12px}
+.btn:hover{opacity:.9}
+.btn.secondary{background:#eaf1fa;color:var(--blue)}
+.btn.danger{background:var(--red)}
+.btn.green{background:var(--green)}
+.btn.full{width:100%}
+.hidden{display:none!important}
+.login-box{max-width:430px;margin:65px auto}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.info-item{background:#f4f8fd;padding:14px;border-radius:10px}
+.info-item small{display:block;color:var(--muted);margin-bottom:6px}
+.category{border:1px solid var(--border);border-radius:12px;margin:18px 0;overflow:hidden}
+.category-title{background:#edf4fc;padding:14px;color:var(--blue2);font-weight:bold}
+.item{padding:15px;border-top:1px solid var(--border)}
+.item-name{font-weight:bold;margin-bottom:5px}
+.item-unit{font-size:12px;color:var(--muted)}
+.item-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.item-fields label{margin-top:8px}
+.item-fields input{margin-top:5px}
+.badge{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.pending{color:#8a5a00;background:#fff1cc}
+.approved{color:#087443;background:#d9f8e8}
+.rejected{color:#b42318;background:#fee4e2}
+.draft{color:#475467;background:#eaecf0}
+.report{padding:15px;border:1px solid var(--border);border-radius:12px;margin-top:12px}
+.report-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.notice{padding:13px;border-radius:9px;background:#fff5df;color:#805500;margin:12px 0}
+.success-notice{background:#e1f8eb;color:#087443}
+.error{color:var(--red);font-size:13px;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+
+/* NAVIGATION */
+.branch-navigation{
+    position:fixed;right:0;top:0;bottom:0;width:225px;
+    background:white;padding:25px 14px;z-index:1000;
+    box-shadow:-3px 0 18px #00000012;
+    display:flex;flex-direction:column;gap:12px
+}
+.branch-navigation .nav-title{
+    color:var(--blue);font-size:20px;font-weight:bold;
+    text-align:center;padding:12px 5px 22px;
+    border-bottom:1px solid var(--border);margin-bottom:10px
+}
+.branch-navigation .tab{
+    background:#e7eef8;color:var(--blue);
+    padding:14px;border-radius:10px;font-weight:bold;
+    display:flex;align-items:center;gap:12px;text-align:right;
+    transition:.25s
+}
+.branch-navigation .tab.active{
+    background:var(--blue);color:white;
+    box-shadow:0 4px 12px #1455a035
+}
+.branch-navigation .tab:hover{transform:translateX(-3px)}
+#appSection{width:min(1100px,calc(100% - 260px));margin:25px 245px 25px auto}
+.branch-page-enter{animation:branchEnter .3s ease}
+@keyframes branchEnter{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
 }
 
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    margin: 0;
-    background: var(--light);
-    color: var(--text);
-}
-
-button, input, textarea, select {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-}
-
-header {
-    background: linear-gradient(120deg, var(--blue2), var(--blue));
-    color: white;
-    padding: 18px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    background: white;
-    border-radius: 12px;
-    padding: 4px;
-}
-
-.brand h2 {
-    margin: 0;
-    font-size: 21px;
-}
-
-.brand small {
-    opacity: .8;
-}
-
-.container {
-    width: min(1100px, 94%);
-    margin: 25px auto;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 16px;
-    margin-bottom: 20px;
-    border: 1px solid var(--border);
-    box-shadow: 0 3px 15px #102f5010;
-}
-
-h2, h3 {
-    margin-top: 0;
-}
-
-input, textarea, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    margin-top: 7px;
-    outline: none;
-    background: white;
-}
-
-input:focus, textarea:focus {
-    border-color: var(--blue);
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-top: 14px;
-    font-size: 14px;
-}
-
-.btn {
-    padding: 12px 18px;
-    border-radius: 9px;
-    background: var(--blue);
-    color: white;
-    font-weight: bold;
-    margin-top: 12px;
-}
-
-.btn:hover {
-    opacity: .9;
-}
-
-.btn.secondary {
-    background: #eaf1fa;
-    color: var(--blue);
-}
-
-.btn.danger {
-    background: var(--red);
-}
-
-.btn.green {
-    background: var(--green);
-}
-
-.btn.full {
-    width: 100%;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.login-box {
-    max-width: 430px;
-    margin: 65px auto;
-}
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-}
-
-.info-item {
-    background: #f4f8fd;
-    padding: 14px;
-    border-radius: 10px;
-}
-
-.info-item small {
-    display: block;
-    color: var(--muted);
-    margin-bottom: 6px;
-}
-
-.tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-}
-
-.tab {
-    background: #e7eef8;
-    color: var(--blue);
-    padding: 11px 17px;
-    border-radius: 9px;
-    font-weight: bold;
-}
-
-.tab.active {
-    background: var(--blue);
-    color: white;
-}
-
-.category {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin: 18px 0;
-    overflow: hidden;
-}
-
-.category-title {
-    background: #edf4fc;
-    padding: 14px;
-    color: var(--blue2);
-    font-weight: bold;
-}
-
-.item {
-    padding: 15px;
-    border-top: 1px solid var(--border);
-}
-
-.item-name {
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.item-unit {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.item-fields {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
-}
-
-.item-fields label {
-    margin-top: 8px;
-}
-
-.item-fields input {
-    margin-top: 5px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.pending {
-    color: #8a5a00;
-    background: #fff1cc;
-}
-
-.approved {
-    color: #087443;
-    background: #d9f8e8;
-}
-
-.rejected {
-    color: #b42318;
-    background: #fee4e2;
-}
-
-.draft {
-    color: #475467;
-    background: #eaecf0;
-}
-
-.report {
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-top: 12px;
-}
-
-.report-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.notice {
-    padding: 13px;
-    border-radius: 9px;
-    background: #fff5df;
-    color: #805500;
-    margin: 12px 0;
-}
-
-.success-notice {
-    background: #e1f8eb;
-    color: #087443;
-}
-
-.error {
-    color: var(--red);
-    font-size: 13px;
-    margin-top: 10px;
-}
-
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 25px;
-    font-size: 13px;
-}
-
-@media(max-width:600px) {
-    .card {
-        padding: 16px;
+@media(max-width:900px){
+    .branch-navigation{
+        top:auto;bottom:0;right:0;left:0;width:100%;
+        height:75px;padding:7px 10px;flex-direction:row;
+        justify-content:space-around;gap:7px;
+        box-shadow:0 -3px 18px #00000015
     }
-
-    header {
-        padding: 15px;
+    .branch-navigation .nav-title{display:none}
+    .branch-navigation .tab{
+        flex:1;margin:0;padding:9px 4px;
+        justify-content:center;flex-direction:column;
+        gap:4px;font-size:12px;text-align:center
     }
-
-    .brand h2 {
-        font-size: 17px;
-    }
+    .branch-navigation .tab:hover{transform:none}
+    #appSection{width:94%;margin:20px auto;padding-bottom:85px}
+}
+@media(max-width:600px){
+    .card{padding:16px}
+    header{padding:15px}
+    .brand h2{font-size:17px}
 }
 </style>
 </head>
@@ -331,101 +134,60 @@ footer {
             <small>Branch Management System</small>
         </div>
     </div>
-
-    <button id="logoutBtn" class="btn danger hidden" onclick="logout()">
-        تسجيل الخروج
-    </button>
+    <button id="logoutBtn" class="btn danger hidden" onclick="logout()">تسجيل الخروج</button>
 </header>
 
-<!-- LOGIN -->
 <section id="loginSection" class="container">
     <div class="card login-box">
         <h2>تسجيل دخول الفرع</h2>
         <p style="color:var(--muted)">أدخل بيانات الحساب المخصصة لفرعك.</p>
-
         <label>اسم المستخدم</label>
         <input id="username" type="text" placeholder="Username" autocomplete="username">
-
         <label>كلمة المرور</label>
         <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-
-        <button class="btn full" onclick="login()" id="loginBtn">
-            تسجيل الدخول
-        </button>
-
+        <button class="btn full" onclick="login()" id="loginBtn">تسجيل الدخول</button>
         <div id="loginError" class="error"></div>
     </div>
 </section>
 
-<!-- APP -->
 <main id="appSection" class="container hidden">
 
     <section class="card">
         <h2>بيانات الفرع</h2>
-
         <div class="info-grid">
-            <div class="info-item">
-                <small>اسم الفرع</small>
-                <strong id="branchName">-</strong>
-            </div>
-
-            <div class="info-item">
-                <small>اسم المدير</small>
-                <strong id="managerName">-</strong>
-            </div>
-
-            <div class="info-item">
-                <small>رقم الهاتف</small>
-                <strong id="managerPhone">-</strong>
-            </div>
-
-            <div class="info-item">
-                <small>تاريخ اليوم</small>
-                <strong id="todayDate">-</strong>
-            </div>
+            <div class="info-item"><small>اسم الفرع</small><strong id="branchName">-</strong></div>
+            <div class="info-item"><small>اسم المدير</small><strong id="managerName">-</strong></div>
+            <div class="info-item"><small>رقم الهاتف</small><strong id="managerPhone">-</strong></div>
+            <div class="info-item"><small>تاريخ اليوم</small><strong id="todayDate">-</strong></div>
         </div>
     </section>
 
-    <div class="tabs">
+    <nav class="branch-navigation">
+        <div class="nav-title">SALMA BRANCH</div>
         <button class="tab active" onclick="showTab('inventory',this)">
-            الجرد اليومي
+            <span>📦</span><span>الجرد اليومي</span>
         </button>
-
         <button class="tab" onclick="showTab('history',this)">
-            سجل التقارير
+            <span>📋</span><span>سجل التقارير</span>
         </button>
-    </div>
+    </nav>
 
-    <!-- INVENTORY -->
-    <section id="inventoryTab">
-
+    <section id="inventoryTab" class="branch-page-enter">
         <div class="card">
             <h2>الجرد اليومي</h2>
-
             <div id="editNotice" class="notice hidden">
                 أنت تعدّل تقريرًا مرفوضًا. بعد التعديل يمكنك إرساله للمراجعة مرة أخرى.
             </div>
-
             <label>تاريخ الجرد</label>
             <input type="date" id="inventoryDate">
-
             <label>ملاحظات عامة</label>
             <textarea id="reportNotes" rows="3" placeholder="اكتب أي ملاحظات عامة هنا..."></textarea>
-
-            <div id="catalogArea">
-                جاري تحميل الأصناف...
-            </div>
-
-            <button class="btn green full" onclick="submitReport()" id="submitBtn">
-                إرسال التقرير للإدارة
-            </button>
-
+            <div id="catalogArea">جاري تحميل الأصناف...</div>
+            <button class="btn green full" onclick="submitReport()" id="submitBtn">إرسال التقرير للإدارة</button>
             <div id="submitMessage"></div>
         </div>
-
     </section>
 
-    <!-- HISTORY -->
     <section id="historyTab" class="hidden">
         <div class="card">
             <h2>سجل التقارير السابقة</h2>
@@ -435,181 +197,112 @@ footer {
 
 </main>
 
-<footer>
-    SALMA COFFEE BREAK © 2026
-</footer>
+<footer>SALMA COFFEE BREAK © 2026</footer>
 
 <script>
-/* =====================================
-   SUPABASE CONFIGURATION
-===================================== */
+const SUPABASE_URL="https://kpyjlylspdvqsrupdenw.supabase.co";
+const SUPABASE_KEY="sb_publishable_xYZHKgLikccmMv82ZR1uCA_59-7Lyv8";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL = "https://kpyjlylspdvqsrupdenw.supabase.co";
+let currentUser=null;
+let currentBranch=null;
+let categories=[];
+let items=[];
+let customFields=[];
+let editingReportId=null;
+let editingReportStatus=null;
 
-const SUPABASE_KEY = "sb_publishable_xYZHKgLikccmMv82ZR1uCA_59-7Lyv8";
+const today=new Date().toISOString().slice(0,10);
+document.getElementById("inventoryDate").value=today;
+document.getElementById("todayDate").textContent=today;
 
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+// LOGIN
+async function login(){
+    const username=document.getElementById("username").value.trim();
+    const password=document.getElementById("password").value;
+    const errorBox=document.getElementById("loginError");
+    const button=document.getElementById("loginBtn");
 
-
-/* =====================================
-   APPLICATION STATE
-===================================== */
-
-let currentUser = null;
-let currentBranch = null;
-
-let categories = [];
-let items = [];
-let customFields = [];
-
-let editingReportId = null;
-let editingReportStatus = null;
-
-const today = new Date().toISOString().slice(0,10);
-
-document.getElementById("inventoryDate").value = today;
-document.getElementById("todayDate").textContent = today;
-
-
-/* =====================================
-   LOGIN
-===================================== */
-
-async function login() {
-
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-
-    const errorBox = document.getElementById("loginError");
-    const button = document.getElementById("loginBtn");
-
-    errorBox.textContent = "";
-
-    if (!username || !password) {
-        errorBox.textContent = "من فضلك أدخل اسم المستخدم وكلمة المرور.";
+    errorBox.textContent="";
+    if(!username||!password){
+        errorBox.textContent="من فضلك أدخل اسم المستخدم وكلمة المرور.";
         return;
     }
 
-    button.disabled = true;
-    button.textContent = "جاري تسجيل الدخول...";
+    button.disabled=true;
+    button.textContent="جاري تسجيل الدخول...";
 
-    try {
-
-        const { data, error } = await db.functions.invoke(
-            "branch-login",
-            {
-                body: {
-                    username,
-                    password
-                }
-            }
-        );
-
-        if (error) throw error;
-
-        if (!data || !data.session) {
-            throw new Error(data?.message || "بيانات الدخول غير صحيحة.");
-        }
-
-        const { error: sessionError } = await db.auth.setSession({
-            access_token: data.session.access_token,
-            refresh_token: data.session.refresh_token
+    try{
+        const {data,error}=await db.functions.invoke("branch-login",{
+            body:{username,password}
         });
 
-        if (sessionError) throw sessionError;
+        if(error) throw error;
+        if(!data||!data.session) throw new Error(data?.message||"بيانات الدخول غير صحيحة.");
 
+        const {error:sessionError}=await db.auth.setSession({
+            access_token:data.session.access_token,
+            refresh_token:data.session.refresh_token
+        });
+
+        if(sessionError) throw sessionError;
         await loadUserData(data.branch);
 
-    } catch (error) {
-
+    }catch(error){
         console.error(error);
-
-        errorBox.textContent =
-            error.message || "حدث خطأ أثناء تسجيل الدخول.";
-
-    } finally {
-
-        button.disabled = false;
-        button.textContent = "تسجيل الدخول";
-
+        errorBox.textContent=error.message||"حدث خطأ أثناء تسجيل الدخول.";
+    }finally{
+        button.disabled=false;
+        button.textContent="تسجيل الدخول";
     }
 }
 
+// RESTORE SESSION
+async function restoreSession(){
+    const {data}=await db.auth.getSession();
+    if(!data.session) return;
 
-/* =====================================
-   RESTORE SESSION
-===================================== */
-
-async function restoreSession() {
-
-    const { data } = await db.auth.getSession();
-
-    if (!data.session) return;
-
-    try {
+    try{
         await loadUserData(null);
-    } catch (error) {
+    }catch(error){
         console.error(error);
         await logout();
     }
 }
 
+// LOAD USER AND BRANCH
+async function loadUserData(branchFromLogin){
+    const {data:authData,error:authError}=await db.auth.getUser();
 
-/* =====================================
-   LOAD USER AND BRANCH
-===================================== */
+    if(authError||!authData.user) throw new Error("تعذر التحقق من الحساب.");
+    currentUser=authData.user;
 
-async function loadUserData(branchFromLogin) {
+    const {data:profile,error:profileError}=await db.from("profiles")
+        .select("*").eq("id",currentUser.id).single();
 
-    const { data: authData, error: authError } =
-        await db.auth.getUser();
+    if(profileError) throw profileError;
 
-    if (authError || !authData.user) {
-        throw new Error("تعذر التحقق من الحساب.");
-    }
-
-    currentUser = authData.user;
-
-    const { data: profile, error: profileError } = await db
-        .from("profiles")
-        .select("*")
-        .eq("id", currentUser.id)
-        .single();
-
-    if (profileError) throw profileError;
-
-    if (profile.role !== "branch" || !profile.is_active || !profile.branch_id) {
+    if(profile.role!=="branch"||!profile.is_active||!profile.branch_id){
         throw new Error("هذا الحساب ليس حساب فرع نشط.");
     }
 
-    const { data: branch, error: branchError } = await db
-        .from("branches")
-        .select("*")
-        .eq("id", profile.branch_id)
-        .single();
+    const {data:branch,error:branchError}=await db.from("branches")
+        .select("*").eq("id",profile.branch_id).single();
 
-    if (branchError) {
-        if (!branchFromLogin) throw branchError;
-        currentBranch = branchFromLogin;
-    } else {
-        currentBranch = branch;
+    if(branchError){
+        if(!branchFromLogin) throw branchError;
+        currentBranch=branchFromLogin;
+    }else{
+        currentBranch=branch;
     }
 
-    if (currentBranch.is_active === false || currentBranch.active === false) {
+    if(currentBranch.is_active===false||currentBranch.active===false){
         throw new Error("هذا الفرع غير نشط.");
     }
 
-    document.getElementById("branchName").textContent =
-        currentBranch.branch_name || currentBranch.name || "-";
-
-    document.getElementById("managerName").textContent =
-        currentBranch.manager_name || "-";
-
-    document.getElementById("managerPhone").textContent =
-        currentBranch.manager_phone || "-";
+    document.getElementById("branchName").textContent=currentBranch.branch_name||currentBranch.name||"-";
+    document.getElementById("managerName").textContent=currentBranch.manager_name||"-";
+    document.getElementById("managerPhone").textContent=currentBranch.manager_phone||"-";
 
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("appSection").classList.remove("hidden");
@@ -619,656 +312,413 @@ async function loadUserData(branchFromLogin) {
     await loadHistory();
 }
 
+// LOAD INVENTORY CATALOG
+async function loadCatalog(){
+    const area=document.getElementById("catalogArea");
+    area.textContent="جاري تحميل الأصناف...";
 
-/* =====================================
-   LOAD INVENTORY CATALOG
-===================================== */
-
-async function loadCatalog() {
-
-    const area = document.getElementById("catalogArea");
-
-    area.textContent = "جاري تحميل الأصناف...";
-
-    const [categoryResult, itemResult, fieldResult] = await Promise.all([
-
-        db.from("inventory_categories")
-            .select("*")
-            .eq("is_active", true)
-            .order("sort_order"),
-
-        db.from("inventory_items")
-            .select("*")
-            .eq("is_active", true)
-            .order("sort_order"),
-
-        db.from("inventory_custom_fields")
-            .select("*")
-            .eq("is_active", true)
-            .order("sort_order")
-
+    const [categoryResult,itemResult,fieldResult]=await Promise.all([
+        db.from("inventory_categories").select("*").eq("is_active",true).order("sort_order"),
+        db.from("inventory_items").select("*").eq("is_active",true).order("sort_order"),
+        db.from("inventory_custom_fields").select("*").eq("is_active",true).order("sort_order")
     ]);
 
-    if (categoryResult.error) throw categoryResult.error;
-    if (itemResult.error) throw itemResult.error;
-    if (fieldResult.error) throw fieldResult.error;
+    if(categoryResult.error) throw categoryResult.error;
+    if(itemResult.error) throw itemResult.error;
+    if(fieldResult.error) throw fieldResult.error;
 
-    categories = categoryResult.data || [];
-    items = itemResult.data || [];
-    customFields = fieldResult.data || [];
-
+    categories=categoryResult.data||[];
+    items=itemResult.data||[];
+    customFields=fieldResult.data||[];
     renderCatalog();
 }
 
+// RENDER INVENTORY ITEMS
+function renderCatalog(savedLines=[]){
+    const area=document.getElementById("catalogArea");
+    area.innerHTML="";
 
-/* =====================================
-   RENDER INVENTORY ITEMS
-===================================== */
-
-function renderCatalog(savedLines = []) {
-
-    const area = document.getElementById("catalogArea");
-
-    area.innerHTML = "";
-
-    if (!categories.length || !items.length) {
-
-        area.textContent =
-            "لا توجد أصناف متاحة حاليًا. يرجى التواصل مع الإدارة.";
-
+    if(!categories.length||!items.length){
+        area.textContent="لا توجد أصناف متاحة حاليًا. يرجى التواصل مع الإدارة.";
         return;
     }
 
-    const savedMap = {};
+    const savedMap={};
+    savedLines.forEach(line=>savedMap[line.item_id]=line);
 
-    savedLines.forEach(line => {
-        savedMap[line.item_id] = line;
-    });
+    categories.forEach(category=>{
+        const categoryItems=items.filter(item=>item.category_id===category.id);
+        if(!categoryItems.length) return;
 
-    categories.forEach(category => {
+        const categoryBox=document.createElement("div");
+        categoryBox.className="category";
 
-        const categoryItems = items.filter(
-            item => item.category_id === category.id
-        );
-
-        if (!categoryItems.length) return;
-
-        const categoryBox = document.createElement("div");
-        categoryBox.className = "category";
-
-        const title = document.createElement("div");
-        title.className = "category-title";
-        title.textContent = category.name;
-
+        const title=document.createElement("div");
+        title.className="category-title";
+        title.textContent=category.name;
         categoryBox.appendChild(title);
 
-        categoryItems.forEach(item => {
+        categoryItems.forEach(item=>{
+            const saved=savedMap[item.id]||{};
+            const row=document.createElement("div");
+            row.className="item";
+            row.dataset.itemId=item.id;
 
-            const saved = savedMap[item.id] || {};
+            const name=document.createElement("div");
+            name.className="item-name";
+            name.textContent=item.name;
 
-            const row = document.createElement("div");
-            row.className = "item";
-            row.dataset.itemId = item.id;
+            const unit=document.createElement("div");
+            unit.className="item-unit";
+            unit.textContent="الوحدة: "+(item.unit||"-");
 
-            const name = document.createElement("div");
-            name.className = "item-name";
-            name.textContent = item.name;
+            const fields=document.createElement("div");
+            fields.className="item-fields";
 
-            const unit = document.createElement("div");
-            unit.className = "item-unit";
-            unit.textContent = "الوحدة: " + (item.unit || "-");
+            fields.appendChild(createNumberInput("الكمية المستلمة","received",saved.quantity_received));
+            fields.appendChild(createNumberInput("الكمية الموجودة","counted",saved.quantity_counted));
 
-            const fields = document.createElement("div");
-            fields.className = "item-fields";
-
-            fields.appendChild(
-                createNumberInput(
-                    "الكمية المستلمة",
-                    "received",
-                    saved.quantity_received
-                )
-            );
-
-            fields.appendChild(
-                createNumberInput(
-                    "الكمية الموجودة",
-                    "counted",
-                    saved.quantity_counted
-                )
-            );
-
-            customFields.forEach(field => {
-
-                const value = saved.custom_values?.[field.field_key];
-
-                const wrapper = document.createElement("div");
-                const label = document.createElement("label");
-
-                label.textContent =
-                    field.label + (field.is_required ? " *" : "");
+            customFields.forEach(field=>{
+                const value=saved.custom_values?.[field.field_key];
+                const wrapper=document.createElement("div");
+                const label=document.createElement("label");
+                label.textContent=field.label+(field.is_required?" *":"");
 
                 let input;
 
-                if (field.field_type === "boolean") {
-
-                    input = document.createElement("input");
-                    input.type = "checkbox";
-                    input.checked = value === true;
-
-                } else {
-
-                    input = document.createElement("input");
-
-                    input.type =
-                        field.field_type === "number" ? "number" : "text";
-
-                    input.value = value ?? "";
-
+                if(field.field_type==="boolean"){
+                    input=document.createElement("input");
+                    input.type="checkbox";
+                    input.checked=value===true;
+                }else{
+                    input=document.createElement("input");
+                    input.type=field.field_type==="number"?"number":"text";
+                    input.value=value??"";
                 }
 
-                input.dataset.customKey = field.field_key;
-                input.dataset.required = field.is_required ? "true" : "false";
-
-                wrapper.append(label, input);
+                input.dataset.customKey=field.field_key;
+                input.dataset.required=field.is_required?"true":"false";
+                wrapper.append(label,input);
                 fields.appendChild(wrapper);
-
             });
 
-            const notesWrapper = document.createElement("div");
-            const notesLabel = document.createElement("label");
-            const notesInput = document.createElement("input");
-
-            notesLabel.textContent = "ملاحظات الصنف";
-            notesInput.placeholder = "ملاحظات...";
-            notesInput.value = saved.notes || "";
-            notesInput.dataset.field = "notes";
-
-            notesWrapper.append(notesLabel, notesInput);
+            const notesWrapper=document.createElement("div");
+            const notesLabel=document.createElement("label");
+            const notesInput=document.createElement("input");
+            notesLabel.textContent="ملاحظات الصنف";
+            notesInput.placeholder="ملاحظات...";
+            notesInput.value=saved.notes||"";
+            notesInput.dataset.field="notes";
+            notesWrapper.append(notesLabel,notesInput);
             fields.appendChild(notesWrapper);
 
-            row.append(name, unit, fields);
+            row.append(name,unit,fields);
             categoryBox.appendChild(row);
-
         });
 
         area.appendChild(categoryBox);
-
     });
 }
 
+function createNumberInput(labelText,fieldName,value){
+    const wrapper=document.createElement("div");
+    const label=document.createElement("label");
+    label.textContent=labelText;
 
-function createNumberInput(labelText, fieldName, value) {
+    const input=document.createElement("input");
+    input.type="number";
+    input.min="0";
+    input.step="any";
+    input.placeholder="0";
+    input.dataset.field=fieldName;
+    input.value=value??"";
 
-    const wrapper = document.createElement("div");
-
-    const label = document.createElement("label");
-    label.textContent = labelText;
-
-    const input = document.createElement("input");
-
-    input.type = "number";
-    input.min = "0";
-    input.step = "any";
-    input.placeholder = "0";
-    input.dataset.field = fieldName;
-    input.value = value ?? "";
-
-    wrapper.append(label, input);
-
+    wrapper.append(label,input);
     return wrapper;
 }
 
+// COLLECT INVENTORY DATA
+function collectInventory(){
+    const rows=document.querySelectorAll(".item");
+    const result=[];
 
-/* =====================================
-   COLLECT INVENTORY DATA
-===================================== */
+    for(const row of rows){
+        const itemId=row.dataset.itemId;
+        const receivedInput=row.querySelector('[data-field="received"]');
+        const countedInput=row.querySelector('[data-field="counted"]');
+        const notesInput=row.querySelector('[data-field="notes"]');
 
-function collectInventory() {
+        const received=receivedInput.value;
+        const counted=countedInput.value;
 
-    const rows = document.querySelectorAll(".item");
-    const result = [];
-
-    for (const row of rows) {
-
-        const itemId = row.dataset.itemId;
-
-        const receivedInput =
-            row.querySelector('[data-field="received"]');
-
-        const countedInput =
-            row.querySelector('[data-field="counted"]');
-
-        const notesInput =
-            row.querySelector('[data-field="notes"]');
-
-        const received = receivedInput.value;
-        const counted = countedInput.value;
-
-        if (received === "" || counted === "") {
-            throw new Error(
-                "من فضلك أدخل الكمية المستلمة والكمية الموجودة لكل صنف."
-            );
+        if(received===""||counted===""){
+            throw new Error("من فضلك أدخل الكمية المستلمة والكمية الموجودة لكل صنف.");
         }
 
-        if (Number(received) < 0 || Number(counted) < 0) {
+        if(Number(received)<0||Number(counted)<0){
             throw new Error("الكميات لا يمكن أن تكون بالسالب.");
         }
 
-        const customValues = {};
+        const customValues={};
+        const customInputs=row.querySelectorAll("[data-custom-key]");
 
-        const customInputs =
-            row.querySelectorAll("[data-custom-key]");
-
-        for (const input of customInputs) {
-
-            const key = input.dataset.customKey;
-
+        for(const input of customInputs){
+            const key=input.dataset.customKey;
             let value;
 
-            if (input.type === "checkbox") {
-                value = input.checked;
-            } else if (input.type === "number") {
-                value = input.value === "" ? null : Number(input.value);
-            } else {
-                value = input.value.trim();
-            }
+            if(input.type==="checkbox") value=input.checked;
+            else if(input.type==="number") value=input.value===""?null:Number(input.value);
+            else value=input.value.trim();
 
-            if (
-                input.dataset.required === "true" &&
-                (value === null || value === "")
-            ) {
+            if(input.dataset.required==="true"&&(value===null||value==="")){
                 throw new Error("من فضلك أكمل الحقول المطلوبة.");
             }
 
-            customValues[key] = value;
-
+            customValues[key]=value;
         }
 
-        const item = items.find(x => x.id === itemId);
-
-        const category = categories.find(
-            x => x.id === item.category_id
-        );
+        const item=items.find(x=>x.id===itemId);
+        const category=categories.find(x=>x.id===item.category_id);
 
         result.push({
-
-            item_id: item.id,
-
-            category_name_snapshot: category?.name || "",
-            item_name_snapshot: item.name,
-            unit_snapshot: item.unit || "",
-
-            quantity_received: Number(received),
-            quantity_counted: Number(counted),
-
-            custom_values: customValues,
-            notes: notesInput.value.trim(),
-
-            sort_order: item.sort_order || 0
-
+            item_id:item.id,
+            category_name_snapshot:category?.name||"",
+            item_name_snapshot:item.name,
+            unit_snapshot:item.unit||"",
+            quantity_received:Number(received),
+            quantity_counted:Number(counted),
+            custom_values:customValues,
+            notes:notesInput.value.trim(),
+            sort_order:item.sort_order||0
         });
-
     }
 
-    if (!result.length) {
-        throw new Error("لا توجد أصناف لإرسالها.");
-    }
-
+    if(!result.length) throw new Error("لا توجد أصناف لإرسالها.");
     return result;
 }
 
+// SUBMIT REPORT
+async function submitReport(){
+    const button=document.getElementById("submitBtn");
+    const message=document.getElementById("submitMessage");
+    message.textContent="";
 
-/* =====================================
-   SUBMIT REPORT
-===================================== */
+    try{
+        const inventoryDate=document.getElementById("inventoryDate").value;
+        if(!inventoryDate) throw new Error("اختر تاريخ الجرد أولاً.");
+        if(inventoryDate>today) throw new Error("لا يمكن إرسال جرد بتاريخ مستقبلي.");
 
-async function submitReport() {
+        const lines=collectInventory();
+        button.disabled=true;
+        button.textContent="جاري إرسال التقرير...";
 
-    const button = document.getElementById("submitBtn");
-    const message = document.getElementById("submitMessage");
-
-    message.textContent = "";
-
-    try {
-
-        const inventoryDate =
-            document.getElementById("inventoryDate").value;
-
-        if (!inventoryDate) {
-            throw new Error("اختر تاريخ الجرد أولاً.");
-        }
-
-        if (inventoryDate > today) {
-            throw new Error("لا يمكن إرسال جرد بتاريخ مستقبلي.");
-        }
-
-        const lines = collectInventory();
-
-        button.disabled = true;
-        button.textContent = "جاري إرسال التقرير...";
-
-        const reportData = {
-
-            branch_id: currentBranch.id,
-            created_by: currentUser.id,
-
-            inventory_date: inventoryDate,
-            report_date: inventoryDate,
-
-            status: "pending",
-
-            branch_name_snapshot:
-                currentBranch.branch_name || currentBranch.name,
-
-            manager_name_snapshot:
-                currentBranch.manager_name || "",
-
-            manager_phone_snapshot:
-                currentBranch.manager_phone || "",
-
-            manager_name: currentBranch.manager_name || "",
-            manager_phone: currentBranch.manager_phone || "",
-
-            notes: document.getElementById("reportNotes").value.trim(),
-
-            submitted_at: new Date().toISOString()
-
+        const reportData={
+            branch_id:currentBranch.id,
+            created_by:currentUser.id,
+            inventory_date:inventoryDate,
+            report_date:inventoryDate,
+            status:"pending",
+            branch_name_snapshot:currentBranch.branch_name||currentBranch.name,
+            manager_name_snapshot:currentBranch.manager_name||"",
+            manager_phone_snapshot:currentBranch.manager_phone||"",
+            manager_name:currentBranch.manager_name||"",
+            manager_phone:currentBranch.manager_phone||"",
+            notes:document.getElementById("reportNotes").value.trim(),
+            submitted_at:new Date().toISOString()
         };
 
-        let reportId = editingReportId;
+        let reportId=editingReportId;
 
-        if (reportId) {
+        if(reportId){
+            const {error}=await db.from("inventory_reports")
+                .update(reportData).eq("id",reportId).eq("branch_id",currentBranch.id);
+            if(error) throw error;
 
-            const { error } = await db
-                .from("inventory_reports")
-                .update(reportData)
-                .eq("id", reportId)
-                .eq("branch_id", currentBranch.id);
-
-            if (error) throw error;
-
-            const { error: deleteError } = await db
-                .from("inventory_report_items")
-                .delete()
-                .eq("report_id", reportId);
-
-            if (deleteError) throw deleteError;
-
-        } else {
-
-            const { data, error } = await db
-                .from("inventory_reports")
-                .insert(reportData)
-                .select()
-                .single();
-
-            if (error) throw error;
-
-            reportId = data.id;
-
+            const {error:deleteError}=await db.from("inventory_report_items")
+                .delete().eq("report_id",reportId);
+            if(deleteError) throw deleteError;
+        }else{
+            const {data,error}=await db.from("inventory_reports")
+                .insert(reportData).select().single();
+            if(error) throw error;
+            reportId=data.id;
         }
 
-        const linesToInsert = lines.map(line => ({
-            ...line,
-            report_id: reportId
-        }));
+        const linesToInsert=lines.map(line=>({...line,report_id:reportId}));
 
-        const { error: linesError } = await db
-            .from("inventory_report_items")
-            .insert(linesToInsert);
+        const {error:linesError}=await db.from("inventory_report_items").insert(linesToInsert);
+        if(linesError) throw linesError;
 
-        if (linesError) throw linesError;
-
-        editingReportId = null;
-        editingReportStatus = null;
+        editingReportId=null;
+        editingReportStatus=null;
 
         document.getElementById("editNotice").classList.add("hidden");
-        document.getElementById("inventoryDate").value = today;
-        document.getElementById("reportNotes").value = "";
+        document.getElementById("inventoryDate").value=today;
+        document.getElementById("reportNotes").value="";
 
         await loadCatalog();
         await loadHistory();
 
-        message.className = "notice success-notice";
-        message.textContent =
-            "تم إرسال تقرير الجرد بنجاح إلى الإدارة.";
+        message.className="notice success-notice";
+        message.textContent="تم إرسال تقرير الجرد بنجاح إلى الإدارة.";
 
-    } catch (error) {
-
+    }catch(error){
         console.error(error);
-
-        message.className = "notice";
-        message.textContent =
-            error.message || "حدث خطأ أثناء إرسال التقرير.";
-
-    } finally {
-
-        button.disabled = false;
-        button.textContent = "إرسال التقرير للإدارة";
-
+        message.className="notice";
+        message.textContent=error.message||"حدث خطأ أثناء إرسال التقرير.";
+    }finally{
+        button.disabled=false;
+        button.textContent="إرسال التقرير للإدارة";
     }
-
 }
 
+// LOAD REPORT HISTORY
+async function loadHistory(){
+    const area=document.getElementById("historyArea");
+    area.textContent="جاري تحميل التقارير...";
 
-/* =====================================
-   LOAD REPORT HISTORY
-===================================== */
+    const {data,error}=await db.from("inventory_reports")
+        .select("*").eq("branch_id",currentBranch.id)
+        .order("inventory_date",{ascending:false});
 
-async function loadHistory() {
-
-    const area = document.getElementById("historyArea");
-
-    area.textContent = "جاري تحميل التقارير...";
-
-    const { data, error } = await db
-        .from("inventory_reports")
-        .select("*")
-        .eq("branch_id", currentBranch.id)
-        .order("inventory_date", { ascending: false });
-
-    if (error) {
+    if(error){
         console.error(error);
-        area.textContent = "تعذر تحميل سجل التقارير.";
+        area.textContent="تعذر تحميل سجل التقارير.";
         return;
     }
 
-    area.innerHTML = "";
+    area.innerHTML="";
 
-    if (!data || !data.length) {
-        area.textContent = "لا توجد تقارير سابقة حتى الآن.";
+    if(!data||!data.length){
+        area.textContent="لا توجد تقارير سابقة حتى الآن.";
         return;
     }
 
-    data.forEach(report => {
+    data.forEach(report=>{
+        const box=document.createElement("div");
+        box.className="report";
 
-        const box = document.createElement("div");
-        box.className = "report";
+        const top=document.createElement("div");
+        top.className="report-top";
 
-        const top = document.createElement("div");
-        top.className = "report-top";
+        const date=document.createElement("strong");
+        date.textContent=report.inventory_date||report.report_date||"-";
 
-        const date = document.createElement("strong");
-        date.textContent = report.inventory_date || report.report_date || "-";
+        const status=document.createElement("span");
+        status.className="badge "+report.status;
+        status.textContent=statusName(report.status);
 
-        const status = document.createElement("span");
-        status.className = "badge " + report.status;
-        status.textContent = statusName(report.status);
-
-        top.append(date, status);
+        top.append(date,status);
         box.appendChild(top);
 
-        if (report.notes) {
-            const notes = document.createElement("p");
-            notes.textContent = "ملاحظات: " + report.notes;
+        if(report.notes){
+            const notes=document.createElement("p");
+            notes.textContent="ملاحظات: "+report.notes;
             box.appendChild(notes);
         }
 
-        if (report.status === "rejected") {
-
-            const reason = document.createElement("div");
-            reason.className = "notice";
-            reason.textContent =
-                "سبب الرفض: " + (report.rejection_reason || "لم يتم تحديد السبب.");
-
+        if(report.status==="rejected"){
+            const reason=document.createElement("div");
+            reason.className="notice";
+            reason.textContent="سبب الرفض: "+(report.rejection_reason||"لم يتم تحديد السبب.");
             box.appendChild(reason);
 
-            const editButton = document.createElement("button");
-            editButton.className = "btn";
-            editButton.textContent = "تعديل وإعادة الإرسال";
-
-            editButton.onclick = () => editReport(report.id);
-
+            const editButton=document.createElement("button");
+            editButton.className="btn";
+            editButton.textContent="تعديل وإعادة الإرسال";
+            editButton.onclick=()=>editReport(report.id);
             box.appendChild(editButton);
-
         }
 
         area.appendChild(box);
-
     });
-
 }
 
-
-function statusName(status) {
-
-    const names = {
-        pending: "قيد المراجعة",
-        approved: "تمت الموافقة",
-        rejected: "مرفوض",
-        draft: "مسودة"
+function statusName(status){
+    const names={
+        pending:"قيد المراجعة",
+        approved:"تمت الموافقة",
+        rejected:"مرفوض",
+        draft:"مسودة"
     };
-
-    return names[status] || status;
+    return names[status]||status;
 }
 
+// EDIT REJECTED REPORT
+async function editReport(reportId){
+    try{
+        const {data:report,error:reportError}=await db.from("inventory_reports")
+            .select("*").eq("id",reportId).eq("branch_id",currentBranch.id).single();
 
-/* =====================================
-   EDIT REJECTED REPORT
-===================================== */
+        if(reportError) throw reportError;
+        if(report.status!=="rejected") throw new Error("يمكن تعديل التقارير المرفوضة فقط.");
 
-async function editReport(reportId) {
+        const {data:lines,error:linesError}=await db.from("inventory_report_items")
+            .select("*").eq("report_id",reportId);
 
-    try {
+        if(linesError) throw linesError;
 
-        const { data: report, error: reportError } = await db
-            .from("inventory_reports")
-            .select("*")
-            .eq("id", reportId)
-            .eq("branch_id", currentBranch.id)
-            .single();
+        editingReportId=reportId;
+        editingReportStatus=report.status;
 
-        if (reportError) throw reportError;
+        document.getElementById("inventoryDate").value=report.inventory_date||report.report_date;
+        document.getElementById("reportNotes").value=report.notes||"";
 
-        if (report.status !== "rejected") {
-            throw new Error("يمكن تعديل التقارير المرفوضة فقط.");
-        }
-
-        const { data: lines, error: linesError } = await db
-            .from("inventory_report_items")
-            .select("*")
-            .eq("report_id", reportId);
-
-        if (linesError) throw linesError;
-
-        editingReportId = reportId;
-        editingReportStatus = report.status;
-
-        document.getElementById("inventoryDate").value =
-            report.inventory_date || report.report_date;
-
-        document.getElementById("reportNotes").value =
-            report.notes || "";
-
-        renderCatalog(lines || []);
-
+        renderCatalog(lines||[]);
         document.getElementById("editNotice").classList.remove("hidden");
 
-        showTab("inventory", document.querySelector(".tab"));
+        showTab("inventory",document.querySelector('.branch-navigation .tab'));
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        window.scrollTo({top:0,behavior:"smooth"});
 
-    } catch (error) {
-
-        alert(error.message || "تعذر فتح التقرير.");
-
+    }catch(error){
+        alert(error.message||"تعذر فتح التقرير.");
     }
-
 }
 
+// NAVIGATION
+function showTab(tabName,button){
+    document.getElementById("inventoryTab").classList.toggle("hidden",tabName!=="inventory");
+    document.getElementById("historyTab").classList.toggle("hidden",tabName!=="history");
 
-/* =====================================
-   TABS
-===================================== */
+    const target=document.getElementById(tabName+"Tab");
+    target.classList.remove("branch-page-enter");
+    void target.offsetWidth;
+    target.classList.add("branch-page-enter");
 
-function showTab(tabName, button) {
-
-    document.getElementById("inventoryTab").classList.toggle(
-        "hidden",
-        tabName !== "inventory"
-    );
-
-    document.getElementById("historyTab").classList.toggle(
-        "hidden",
-        tabName !== "history"
-    );
-
-    document.querySelectorAll(".tab").forEach(tab => {
+    document.querySelectorAll(".branch-navigation .tab").forEach(tab=>{
         tab.classList.remove("active");
     });
 
-    if (button) {
+    if(button){
         button.classList.add("active");
-    } else {
-        document.querySelectorAll(".tab")[0].classList.toggle(
-            "active",
-            tabName === "inventory"
-        );
-
-        document.querySelectorAll(".tab")[1].classList.toggle(
-            "active",
-            tabName === "history"
-        );
+    }else{
+        document.querySelectorAll(".branch-navigation .tab")[0]
+            .classList.toggle("active",tabName==="inventory");
+        document.querySelectorAll(".branch-navigation .tab")[1]
+            .classList.toggle("active",tabName==="history");
     }
 
-    if (tabName === "history") {
-        loadHistory();
-    }
-
+    if(tabName==="history") loadHistory();
 }
 
-
-/* =====================================
-   LOGOUT
-===================================== */
-
-async function logout() {
-
+// LOGOUT
+async function logout(){
     await db.auth.signOut();
 
-    currentUser = null;
-    currentBranch = null;
+    currentUser=null;
+    currentBranch=null;
 
     document.getElementById("appSection").classList.add("hidden");
     document.getElementById("loginSection").classList.remove("hidden");
     document.getElementById("logoutBtn").classList.add("hidden");
 
-    document.getElementById("password").value = "";
-    document.getElementById("loginError").textContent = "";
-
+    document.getElementById("password").value="";
+    document.getElementById("loginError").textContent="";
 }
 
-
-/* =====================================
-   START APPLICATION
-===================================== */
-
+// START APPLICATION
 restoreSession();
-
 </script>
-
 </body>
 </html>
