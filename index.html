@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#155eef">
 <title>SALMA | Branch System</title>
 <link rel="icon" href="Salma-logo.png">
@@ -10,10 +10,9 @@
 
 <style>
 :root{
- --blue:#155eef;--blue-dark:#123d82;--bg:#f3f6fb;
- --white:#fff;--text:#182230;--muted:#667085;
- --border:#e4eaf2;--green:#039855;--red:#d92d20;
- --orange:#f79009;--shadow:0 4px 18px #1018280d;
+ --blue:#155eef;--dark:#123d82;--bg:#f3f6fb;
+ --text:#182230;--muted:#667085;--border:#e4eaf2;
+ --green:#039855;--red:#d92d20;--orange:#f79009;
 }
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:var(--bg);color:var(--text)}
@@ -21,9 +20,9 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 header{
- background:linear-gradient(120deg,var(--blue-dark),var(--blue));
- color:white;padding:15px 22px;display:flex;align-items:center;
- justify-content:space-between;gap:15px;flex-wrap:wrap
+ background:linear-gradient(120deg,var(--dark),var(--blue));
+ color:white;padding:15px 22px;display:flex;
+ align-items:center;justify-content:space-between;gap:12px
 }
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:12px;padding:4px}
@@ -31,8 +30,9 @@ header{
 .brand small{opacity:.8}
 .container{width:min(1100px,94%);margin:22px auto}
 .card{
- background:white;border:1px solid var(--border);border-radius:16px;
- padding:20px;margin-bottom:18px;box-shadow:var(--shadow)
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:20px;margin-bottom:18px;
+ box-shadow:0 4px 18px #1018280d
 }
 h2,h3{margin-top:0}
 label{display:block;font-size:14px;font-weight:bold;margin:12px 0 5px}
@@ -45,13 +45,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue)}
  background:var(--blue);color:white;padding:11px 17px;
  border-radius:9px;font-weight:bold;margin:5px 0
 }
-.btn:hover{opacity:.9}
 .btn.secondary{background:#eaf1ff;color:var(--blue)}
 .btn.green{background:var(--green);color:white}
 .btn.danger{background:var(--red);color:white}
 .btn.orange{background:var(--orange);color:white}
 .btn.full{width:100%}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5;cursor:not-allowed}
 .login-box{max-width:420px;margin:65px auto}
 .error{color:var(--red);font-size:13px;margin-top:10px}
 .notice{padding:13px;border-radius:10px;background:#fff4d6;color:#805500;margin:12px 0}
@@ -81,7 +80,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue)}
 }
 .page-tab.active{background:var(--blue);color:white}
 .inventory-box{border:1px solid var(--border);border-radius:13px;overflow:hidden;margin:12px 0}
-.inventory-title{background:#edf4ff;color:var(--blue-dark);padding:15px;font-weight:bold}
+.inventory-title{background:#edf4ff;color:var(--dark);padding:15px;font-weight:bold}
 .inventory-row{padding:15px;border-top:1px solid var(--border)}
 .item-name{font-weight:bold;font-size:15px}
 .item-unit{font-size:12px;color:var(--muted);margin-top:4px}
@@ -90,12 +89,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue)}
 .fields-grid input{padding:10px}
 .remaining{
  background:#eafaf0;border:1px solid #b7ebc6;color:#067647;
- border-radius:9px;padding:10px;text-align:center;font-weight:bold;
- margin-top:10px
+ border-radius:9px;padding:10px;text-align:center;font-weight:bold;margin-top:10px
 }
 .locked{background:#f2f4f7!important;color:#667085!important}
 .lock-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.badge{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block}
 .badge.pending{background:#fff1cc;color:#8a5a00}
 .badge.approved{background:#d9f8e8;color:#087443}
 .badge.rejected{background:#fee4e2;color:#b42318}
@@ -105,16 +103,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue)}
 .settings-section{border:1px solid var(--border);padding:15px;border-radius:12px;margin:12px 0}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 @media(max-width:900px){
- .navigation{top:auto;bottom:0;right:0;left:0;width:100%;height:72px;
-  padding:6px;flex-direction:row;justify-content:space-around}
+ .navigation{top:auto;bottom:0;right:0;left:0;width:100%;height:72px;padding:6px;flex-direction:row;justify-content:space-around}
  .nav-title{display:none}
- .nav-btn{flex:1;justify-content:center;flex-direction:column;gap:3px;
-  padding:8px 3px;font-size:12px;text-align:center}
+ .nav-btn{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:8px 3px;font-size:12px;text-align:center}
  #appSection{width:94%;margin:18px auto;padding-bottom:85px}
 }
 @media(max-width:600px){
- header{padding:12px}.brand h2{font-size:17px}
- .card{padding:15px}.fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header{padding:12px}
+ .brand h2{font-size:17px}
+ .card{padding:15px}
+ .fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -124,7 +122,10 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <header>
  <div class="brand">
   <img src="Salma-logo.png" alt="SALMA">
-  <div><h2>SALMA INVENTORY</h2><small>Branch Management System</small></div>
+  <div>
+   <h2>SALMA INVENTORY</h2>
+   <small>Branch Management System</small>
+  </div>
  </div>
  <button id="logoutBtn" class="btn danger hidden" onclick="logout()">تسجيل الخروج</button>
 </header>
@@ -136,7 +137,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
   <label>اسم المستخدم</label>
   <input id="username" autocomplete="username" placeholder="اسم المستخدم">
   <label>كلمة المرور</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+  <input id="password" type="password" autocomplete="current-password">
   <button class="btn full" id="loginBtn" onclick="login()">تسجيل الدخول</button>
   <div id="loginError" class="error"></div>
  </div>
@@ -164,7 +165,9 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  <section id="inventoryTab" class="page">
   <div class="card">
    <h2>الجرد اليومي</h2>
-   <div class="notice">افتح قفل المستلم أو المسلم باستخدام الرقم السري الخاص به لتعديل الكميات.</div>
+   <div class="notice">
+    افتح قفل المستلم والمسلم لتعديل الكميات. العدد المتبقي يُحسب تلقائيًا.
+   </div>
 
    <div class="lock-row">
     <button class="btn secondary" onclick="unlockField('recipient')">🔓 فتح المستلم</button>
@@ -175,8 +178,9 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
    <label>تاريخ الجرد</label>
    <input type="date" id="inventoryDate">
+
    <label>ملاحظات عامة</label>
-   <textarea id="reportNotes" rows="2" placeholder="ملاحظات التقرير..."></textarea>
+   <textarea id="reportNotes" rows="2"></textarea>
 
    <div id="catalogArea">جاري تحميل الصفحات...</div>
 
@@ -195,11 +199,14 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  <section id="settingsTab" class="page hidden">
   <div class="card">
    <h2>إعدادات الفرع</h2>
+
    <div id="settingsLocked">
     <p>الإعدادات محمية برقم سري.</p>
     <button class="btn" onclick="unlockSettings()">فتح الإعدادات</button>
    </div>
+
    <div id="settingsContent" class="hidden">
+
     <div class="settings-section">
      <h3>إدارة الصفحات</h3>
      <label>اسم الصفحة الجديدة</label>
@@ -215,7 +222,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
      <label>اسم الصنف</label>
      <input id="newItemName" placeholder="اسم الصنف">
      <label>الوحدة</label>
-     <input id="newItemUnit" value="قطعة" placeholder="قطعة / كجم / عبوة">
+     <input id="newItemUnit" value="قطعة">
      <button class="btn green" onclick="addItem()">إضافة الصنف</button>
     </div>
 
@@ -227,9 +234,9 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
       <option value="disburser">المسلم</option>
       <option value="settings">الإعدادات</option>
      </select>
-     <label>الرقم السري الحالي</label>
+     <label>الرقم الحالي</label>
      <input id="oldPin" type="password" inputmode="numeric">
-     <label>الرقم السري الجديد</label>
+     <label>الرقم الجديد</label>
      <input id="newPin" type="password" inputmode="numeric">
      <button class="btn" onclick="changePin()">تغيير الرقم السري</button>
      <div id="pinMessage"></div>
@@ -254,66 +261,116 @@ let recipientUnlocked=false,disburserUnlocked=false,settingsUnlocked=false;
 let editingReportId=null;
 
 const today=new Date().toLocaleDateString("en-CA");
-document.getElementById("inventoryDate").value=today;
-document.getElementById("todayDate").textContent=today;
+const el=id=>document.getElementById(id);
 
-function el(id){return document.getElementById(id)}
+el("inventoryDate").value=today;
+el("todayDate").textContent=today;
+
 function message(id,text,good=false){
  el(id).textContent=text;
  el(id).className=good?"notice success":"notice";
 }
-function safeNumber(v){return v===""?0:Number(v)||0}
+
+function safeNumber(v){
+ const n=Number(v);
+ return Number.isFinite(n)?n:0;
+}
+
+async function functionError(error){
+ if(error?.context){
+  try{
+   const body=await error.context.clone().json();
+   return new Error(body.error||body.message||error.message);
+  }catch(e){}
+ }
+ return new Error(error.message||"حدث خطأ في الاتصال.");
+}
+
+/* LOGIN */
 
 async function login(){
  const username=el("username").value.trim().toLowerCase();
  const password=el("password").value;
  const btn=el("loginBtn");
+
  el("loginError").textContent="";
- if(!username||!password){el("loginError").textContent="أدخل اسم المستخدم وكلمة المرور.";return}
- btn.disabled=true;btn.textContent="جاري الدخول...";
+ if(!username||!password){
+  el("loginError").textContent="أدخل اسم المستخدم وكلمة المرور.";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="جاري الدخول...";
+
  try{
-  const {data,error}=await db.functions.invoke("branch-login",{body:{username,password}});
-  if(error)throw error;
+  const {data,error}=await db.functions.invoke("branch-login",{
+   body:{username,password}
+  });
+  if(error)throw await functionError(error);
+
   if(!data?.session)throw new Error(data?.message||"بيانات الدخول غير صحيحة.");
+
   const {error:setError}=await db.auth.setSession({
    access_token:data.session.access_token,
    refresh_token:data.session.refresh_token
   });
   if(setError)throw setError;
+
   await loadUserData(data.branch);
+
  }catch(e){
-  console.error(e);el("loginError").textContent=e.message||"تعذر تسجيل الدخول.";
- }finally{btn.disabled=false;btn.textContent="تسجيل الدخول"}
+  console.error(e);
+  el("loginError").textContent=e.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="تسجيل الدخول";
+ }
 }
 
 async function restoreSession(){
  const {data}=await db.auth.getSession();
  if(!data.session)return;
- try{await loadUserData(null)}catch(e){console.error(e);await logout()}
+
+ try{
+  await loadUserData(null);
+ }catch(e){
+  console.error(e);
+  await logout();
+ }
 }
 
 async function loadUserData(branchFromLogin){
  const {data:auth,error}=await db.auth.getUser();
  if(error||!auth.user)throw new Error("تعذر التحقق من الحساب.");
+
  currentUser=auth.user;
 
  const {data:profile,error:pe}=await db.from("profiles")
   .select("*").eq("id",currentUser.id).single();
+
  if(pe)throw pe;
- if(profile.role!=="branch"||!profile.is_active||!profile.branch_id)
+
+ if(profile.role!=="branch"||!profile.is_active||!profile.branch_id){
   throw new Error("الحساب ليس حساب فرع نشط.");
+ }
 
  const {data:branch,error:be}=await db.from("branches")
   .select("*").eq("id",profile.branch_id).single();
+
  if(be&&!branchFromLogin)throw be;
+
  currentBranch=branch||branchFromLogin;
+
  if(!currentBranch)throw new Error("لم يتم العثور على بيانات الفرع.");
- if(currentBranch.is_active===false||currentBranch.active===false)
+
+ if(currentBranch.is_active===false||currentBranch.active===false){
   throw new Error("هذا الفرع غير نشط.");
+ }
 
  el("branchName").textContent=currentBranch.branch_name||currentBranch.name||"-";
  el("managerName").textContent=currentBranch.manager_name||"-";
  el("managerPhone").textContent=currentBranch.manager_phone||"-";
+
  el("loginSection").classList.add("hidden");
  el("appSection").classList.remove("hidden");
  el("logoutBtn").classList.remove("hidden");
@@ -327,207 +384,397 @@ async function logout(){
  location.reload();
 }
 
+/* NAVIGATION */
+
 function showTab(tab,button){
- ["inventory","history","settings"].forEach(x=>el(x+"Tab").classList.add("hidden"));
+ ["inventory","history","settings"].forEach(x=>{
+  el(x+"Tab").classList.add("hidden");
+ });
+
  el(tab+"Tab").classList.remove("hidden");
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll(".nav-btn").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  if(button)button.classList.add("active");
+
  if(tab==="history")loadHistory();
  if(tab==="settings")renderSettings();
 }
 
+/* CATALOG */
+
 async function loadCatalog(){
  const area=el("catalogArea");
  area.textContent="جاري تحميل الأصناف...";
+
  const [c,i]=await Promise.all([
-  db.from("branch_catalog_categories").select("*").eq("branch_id",currentBranch.id)
-   .eq("is_active",true).order("sort_order"),
-  db.from("branch_catalog_items").select("*").eq("branch_id",currentBranch.id)
-   .eq("is_active",true).order("sort_order")
+  db.from("branch_catalog_categories").select("*")
+   .eq("branch_id",currentBranch.id)
+   .eq("is_active",true)
+   .order("sort_order"),
+
+  db.from("branch_catalog_items").select("*")
+   .eq("branch_id",currentBranch.id)
+   .eq("is_active",true)
+   .order("sort_order")
  ]);
+
  if(c.error)throw c.error;
  if(i.error)throw i.error;
- categories=c.data||[];items=i.data||[];
+
+ categories=c.data||[];
+ items=i.data||[];
+
  renderCatalog();
 }
 
 function renderCatalog(savedLines=[]){
- const area=el("catalogArea");area.innerHTML="";
+ const area=el("catalogArea");
+ area.innerHTML="";
+
  const savedMap={};
- savedLines.forEach(x=>savedMap[x.catalog_item_id||x.item_id]=x);
+ savedLines.forEach(x=>{
+  savedMap[x.catalog_item_id||x.item_id]=x;
+ });
 
- if(!categories.length){area.textContent="لا توجد صفحات. أضف صفحة من الإعدادات.";return}
+ if(!categories.length){
+  area.textContent="لا توجد صفحات. أضف صفحة من الإعدادات.";
+  return;
+ }
 
- const tabs=document.createElement("div");tabs.className="page-tabs";
+ const tabs=document.createElement("div");
+ tabs.className="page-tabs";
+
  const content=document.createElement("div");
+
  categories.forEach((cat,index)=>{
   const tab=document.createElement("button");
   tab.className="page-tab"+(index===0?" active":"");
   tab.textContent=cat.name;
+
   tab.onclick=()=>{
    tabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
    tab.classList.add("active");
-   content.querySelectorAll(".category-page").forEach(p=>p.classList.add("hidden"));
+
+   content.querySelectorAll(".category-page").forEach(p=>{
+    p.classList.add("hidden");
+   });
+
    content.children[index].classList.remove("hidden");
   };
+
   tabs.appendChild(tab);
 
   const page=document.createElement("div");
   page.className="category-page"+(index?" hidden":"");
-  const box=document.createElement("div");box.className="inventory-box";
-  const title=document.createElement("div");title.className="inventory-title";
-  title.textContent=cat.name;box.appendChild(title);
+
+  const box=document.createElement("div");
+  box.className="inventory-box";
+
+  const title=document.createElement("div");
+  title.className="inventory-title";
+  title.textContent=cat.name;
+  box.appendChild(title);
 
   const group=items.filter(x=>x.category_id===cat.id);
+
   if(!group.length){
-   const empty=document.createElement("div");empty.className="inventory-row";
-   empty.textContent="لا توجد أصناف في هذه الصفحة.";box.appendChild(empty);
+   const empty=document.createElement("div");
+   empty.className="inventory-row";
+   empty.textContent="لا توجد أصناف في هذه الصفحة.";
+   box.appendChild(empty);
   }
 
   group.forEach(item=>{
    const saved=savedMap[item.id]||{};
+
    const row=document.createElement("div");
-   row.className="inventory-row";row.dataset.itemId=item.id;
+   row.className="inventory-row";
+   row.dataset.itemId=item.id;
 
-   const name=document.createElement("div");name.className="item-name";name.textContent=item.name;
-   const unit=document.createElement("div");unit.className="item-unit";unit.textContent="الوحدة: "+(item.unit||"قطعة");
+   const name=document.createElement("div");
+   name.className="item-name";
+   name.textContent=item.name;
 
-   const grid=document.createElement("div");grid.className="fields-grid";
+   const unit=document.createElement("div");
+   unit.className="item-unit";
+   unit.textContent="الوحدة: "+(item.unit||"قطعة");
+
+   const grid=document.createElement("div");
+   grid.className="fields-grid";
+
    grid.append(
-    makeInput("المستلم","received",saved.quantity_received,recipientUnlocked),
-    makeInput("الجديد","new",saved.quantity_new,false),
-    makeInput("المسلم","disbursed",saved.quantity_disbursed,disburserUnlocked),
-    makeInput("ملاحظات","notes",saved.notes||"",true,"text")
+    makeInput("المستلم","received",saved.quantity_received),
+    makeInput("الجديد","new",saved.quantity_new),
+    makeInput("المسلم","disbursed",saved.quantity_disbursed),
+    makeInput("ملاحظات","notes",saved.notes||"","text")
    );
-   const remaining=document.createElement("div");remaining.className="remaining";
+
+   const remaining=document.createElement("div");
+   remaining.className="remaining";
    remaining.dataset.remaining="1";
-   remaining.textContent="العدد المتبقي: "+calculateRow(row);
+
    row.append(name,unit,grid,remaining);
+
    row.querySelectorAll("input").forEach(input=>{
     input.addEventListener("input",()=>updateRemaining(row));
    });
+
+   updateRemaining(row);
    box.appendChild(row);
   });
-  page.appendChild(box);content.appendChild(page);
+
+  page.appendChild(box);
+  content.appendChild(page);
  });
+
  area.append(tabs,content);
+ applyLocks();
 }
 
-function makeInput(labelText,key,value,enabled,type="number"){
+function makeInput(labelText,key,value,type="number"){
  const wrap=document.createElement("div");
- const label=document.createElement("label");label.textContent=labelText;
+
+ const label=document.createElement("label");
+ label.textContent=labelText;
+
  const input=document.createElement("input");
- input.type=type;input.dataset.field=key;
- if(type==="number"){input.min="0";input.step="any";input.inputMode="decimal"}
+ input.type=type;
+ input.dataset.field=key;
  input.value=value??"";
- const locked=(key==="received"&&!recipientUnlocked)||(key==="disbursed"&&!disburserUnlocked);
- input.disabled=locked;
- if(locked)input.classList.add("locked");
- if(key==="new")input.disabled=true,input.classList.add("locked");
- if(key==="notes")input.disabled=false;
- wrap.append(label,input);return wrap;
+
+ if(type==="number"){
+  input.min="0";
+  input.step="any";
+  input.inputMode="decimal";
+ }
+
+ wrap.append(label,input);
+ return wrap;
+}
+
+function applyLocks(){
+ document.querySelectorAll('[data-field="received"]').forEach(input=>{
+  input.disabled=!recipientUnlocked;
+  input.classList.toggle("locked",!recipientUnlocked);
+ });
+
+ document.querySelectorAll('[data-field="disbursed"]').forEach(input=>{
+  input.disabled=!disburserUnlocked;
+  input.classList.toggle("locked",!disburserUnlocked);
+ });
 }
 
 function calculateRow(row){
  const received=safeNumber(row.querySelector('[data-field="received"]').value);
  const fresh=safeNumber(row.querySelector('[data-field="new"]').value);
  const disbursed=safeNumber(row.querySelector('[data-field="disbursed"]').value);
+
  return received+fresh-disbursed;
 }
+
 function updateRemaining(row){
- row.querySelector('[data-remaining]').textContent="العدد المتبقي: "+calculateRow(row);
+ row.querySelector("[data-remaining]").textContent=
+  "العدد المتبقي: "+calculateRow(row);
 }
 
+/* LOCKS */
+
 async function unlockField(type){
- const pin=prompt("أدخل الرقم السري لفتح "+(type==="recipient"?"المستلم":"المسلم"));
+ const pin=prompt("أدخل الرقم السري لفتح "+(
+  type==="recipient"?"المستلم":"المسلم"
+ ));
+
  if(pin===null)return;
+
  try{
   const {data,error}=await db.functions.invoke("branch-locks",{
    body:{action:"verify",type,pin}
   });
-  if(error)throw error;
-  if(!data?.valid)throw new Error("الرقم السري غير صحيح.");
+
+  if(error)throw await functionError(error);
+  if(!data?.valid)throw new Error(data?.error||"الرقم السري غير صحيح.");
+
   if(type==="recipient")recipientUnlocked=true;
   else disburserUnlocked=true;
-  renderCatalog();
-  message("submitMessage","تم فتح القفل.");
- }catch(e){alert(e.message||"تعذر التحقق من الرقم السري.")}
+
+  applyLocks();
+  message("submitMessage","تم فتح القفل.",true);
+
+ }catch(e){
+  alert(e.message||"تعذر التحقق من الرقم السري.");
+ }
 }
+
 function lockField(type){
  if(type==="recipient")recipientUnlocked=false;
  else disburserUnlocked=false;
- renderCatalog();
+
+ applyLocks();
 }
+
+/* SETTINGS LOCK */
 
 async function unlockSettings(){
  const pin=prompt("أدخل الرقم السري للإعدادات");
  if(pin===null)return;
+
  try{
   const {data,error}=await db.functions.invoke("branch-locks",{
    body:{action:"verify",type:"settings",pin}
   });
-  if(error)throw error;
-  if(!data?.valid)throw new Error("الرقم السري غير صحيح.");
+
+  if(error)throw await functionError(error);
+  if(!data?.valid)throw new Error(data?.error||"الرقم السري غير صحيح.");
+
   settingsUnlocked=true;
+
   el("settingsLocked").classList.add("hidden");
   el("settingsContent").classList.remove("hidden");
+
   renderSettings();
- }catch(e){alert(e.message||"تعذر فتح الإعدادات")}
+
+ }catch(e){
+  alert(e.message||"تعذر فتح الإعدادات.");
+ }
 }
+
 function lockSettings(){
  settingsUnlocked=false;
  el("settingsContent").classList.add("hidden");
  el("settingsLocked").classList.remove("hidden");
 }
 
+/* CHANGE PIN */
+
 async function changePin(){
  const type=el("pinType").value;
- const oldPin=el("oldPin").value;
- const newPin=el("newPin").value;
- if(!oldPin||!newPin)return message("pinMessage","أدخل الرقم الحالي والجديد.");
- if(!/^\d{3,8}$/.test(newPin))return message("pinMessage","الرقم الجديد يجب أن يكون من 3 إلى 8 أرقام.");
+ const oldPin=el("oldPin").value.trim();
+ const newPin=el("newPin").value.trim();
+
+ if(!oldPin||!newPin){
+  return message("pinMessage","أدخل الرقم الحالي والجديد.");
+ }
+
+ if(!/^\d{3,12}$/.test(newPin)){
+  return message("pinMessage","الرقم الجديد يجب أن يكون من 3 إلى 12 رقمًا.");
+ }
+
  try{
   const {data,error}=await db.functions.invoke("branch-locks",{
-   body:{action:"change",type,old_pin:oldPin,new_pin:newPin}
+   body:{
+    action:"change",
+    type,
+    old_pin:oldPin,
+    new_pin:newPin
+   }
   });
-  if(error)throw error;
-  if(!data?.success)throw new Error(data?.message||"لم يتم تغيير الرقم.");
-  el("oldPin").value="";el("newPin").value="";
+
+  if(error)throw await functionError(error);
+  if(!data?.success)throw new Error(data?.error||data?.message||"لم يتم تغيير الرقم.");
+
+  el("oldPin").value="";
+  el("newPin").value="";
+
   message("pinMessage","تم تغيير الرقم السري بنجاح.",true);
- }catch(e){message("pinMessage",e.message||"تعذر تغيير الرقم السري.")}
+
+ }catch(e){
+  message("pinMessage",e.message||"تعذر تغيير الرقم السري.");
+ }
 }
+
+/* SETTINGS CATALOG */
 
 function renderSettings(){
  if(!settingsUnlocked)return;
- const list=el("settingsCategories");list.innerHTML="";
- const select=el("newItemCategory");select.innerHTML="";
- categories.forEach(cat=>{
-  const option=document.createElement("option");option.value=cat.id;option.textContent=cat.name;
+
+ const list=el("settingsCategories");
+ list.innerHTML="";
+
+ const select=el("newItemCategory");
+ select.innerHTML="";
+
+ categories.forEach((cat,index)=>{
+  const option=document.createElement("option");
+  option.value=cat.id;
+  option.textContent=cat.name;
   select.appendChild(option);
 
-  const row=document.createElement("div");row.className="report-card";
-  const title=document.createElement("strong");title.textContent=cat.name;
-  const actions=document.createElement("div");actions.className="row-actions";
+  const row=document.createElement("div");
+  row.className="report-card";
 
-  const rename=document.createElement("button");rename.className="btn secondary";
+  const title=document.createElement("strong");
+  title.textContent=cat.name;
+
+  const actions=document.createElement("div");
+  actions.className="row-actions";
+
+  const rename=document.createElement("button");
+  rename.className="btn secondary";
   rename.textContent="تغيير الاسم";
   rename.onclick=()=>renameCategory(cat);
 
-  const del=document.createElement("button");del.className="btn danger";
+  const del=document.createElement("button");
+  del.className="btn danger";
   del.textContent="حذف الصفحة";
   del.onclick=()=>deleteCategory(cat);
 
-  actions.append(rename,del);row.append(title,actions);
+  const up=document.createElement("button");
+  up.className="btn secondary";
+  up.textContent="↑";
+  up.disabled=index===0;
+  up.onclick=()=>moveCategory(cat,-1);
+
+  const down=document.createElement("button");
+  down.className="btn secondary";
+  down.textContent="↓";
+  down.disabled=index===categories.length-1;
+  down.onclick=()=>moveCategory(cat,1);
+
+  actions.append(up,down,rename,del);
+  row.append(title,actions);
+
   const categoryItems=items.filter(x=>x.category_id===cat.id);
-  categoryItems.forEach(item=>{
-   const itemRow=document.createElement("div");itemRow.className="report-card";
-   itemRow.textContent=item.name+" — "+item.unit;
-   const edit=document.createElement("button");edit.className="btn secondary";
-   edit.textContent="تعديل";edit.onclick=()=>renameItem(item);
-   const remove=document.createElement("button");remove.className="btn danger";
-   remove.textContent="حذف";remove.onclick=()=>deleteItem(item);
-   itemRow.append(edit,remove);row.appendChild(itemRow);
+
+  categoryItems.forEach((item,itemIndex)=>{
+   const itemRow=document.createElement("div");
+   itemRow.className="report-card";
+
+   const itemTitle=document.createElement("strong");
+   itemTitle.textContent=item.name+" — "+(item.unit||"قطعة");
+
+   const itemActions=document.createElement("div");
+   itemActions.className="row-actions";
+
+   const edit=document.createElement("button");
+   edit.className="btn secondary";
+   edit.textContent="تعديل";
+   edit.onclick=()=>renameItem(item);
+
+   const remove=document.createElement("button");
+   remove.className="btn danger";
+   remove.textContent="حذف";
+   remove.onclick=()=>deleteItem(item);
+
+   const itemUp=document.createElement("button");
+   itemUp.className="btn secondary";
+   itemUp.textContent="↑";
+   itemUp.disabled=itemIndex===0;
+   itemUp.onclick=()=>moveItem(item,-1);
+
+   const itemDown=document.createElement("button");
+   itemDown.className="btn secondary";
+   itemDown.textContent="↓";
+   itemDown.disabled=itemIndex===categoryItems.length-1;
+   itemDown.onclick=()=>moveItem(item,1);
+
+   itemActions.append(itemUp,itemDown,edit,remove);
+   itemRow.append(itemTitle,itemActions);
+   row.appendChild(itemRow);
   });
+
   list.appendChild(row);
  });
 }
@@ -535,97 +782,205 @@ function renderSettings(){
 async function addCategory(){
  const name=el("newCategoryName").value.trim();
  if(!name)return alert("اكتب اسم الصفحة.");
+
  const {error}=await db.from("branch_catalog_categories").insert({
-  branch_id:currentBranch.id,name,sort_order:categories.length
+  branch_id:currentBranch.id,
+  name,
+  sort_order:categories.length,
+  is_active:true
  });
+
  if(error)return alert(error.message);
+
  el("newCategoryName").value="";
- await loadCatalog();renderSettings();
+ await loadCatalog();
+ renderSettings();
 }
+
 async function renameCategory(cat){
  const name=prompt("اكتب الاسم الجديد:",cat.name);
  if(!name||!name.trim())return;
+
  const {error}=await db.from("branch_catalog_categories")
-  .update({name:name.trim(),updated_at:new Date().toISOString()}).eq("id",cat.id);
+  .update({
+   name:name.trim(),
+   updated_at:new Date().toISOString()
+  }).eq("id",cat.id);
+
  if(error)return alert(error.message);
- await loadCatalog();renderSettings();
+
+ await loadCatalog();
+ renderSettings();
 }
+
 async function deleteCategory(cat){
- if(!confirm("سيتم إخفاء الصفحة من الجرد. التقارير القديمة ستظل محفوظة. متأكد؟"))return;
+ if(!confirm("حذف الصفحة من الجرد الجديد؟ التقارير القديمة ستظل محفوظة."))return;
+
  const {error}=await db.from("branch_catalog_categories")
   .update({is_active:false}).eq("id",cat.id);
+
  if(error)return alert(error.message);
- await loadCatalog();renderSettings();
+
+ await loadCatalog();
+ renderSettings();
 }
+
+async function moveCategory(cat,direction){
+ const index=categories.findIndex(x=>x.id===cat.id);
+ const other=categories[index+direction];
+ if(!other)return;
+
+ const first=await db.from("branch_catalog_categories")
+  .update({sort_order:other.sort_order}).eq("id",cat.id);
+
+ const second=await db.from("branch_catalog_categories")
+  .update({sort_order:cat.sort_order}).eq("id",other.id);
+
+ if(first.error||second.error)return alert(first.error?.message||second.error?.message);
+
+ await loadCatalog();
+ renderSettings();
+}
+
 async function addItem(){
  const category_id=el("newItemCategory").value;
  const name=el("newItemName").value.trim();
  const unit=el("newItemUnit").value.trim()||"قطعة";
+
  if(!category_id||!name)return alert("أكمل بيانات الصنف.");
+
  const group=items.filter(x=>x.category_id===category_id);
+
  const {error}=await db.from("branch_catalog_items").insert({
-  branch_id:currentBranch.id,category_id,name,unit,sort_order:group.length
+  branch_id:currentBranch.id,
+  category_id,
+  name,
+  unit,
+  sort_order:group.length,
+  is_active:true
  });
+
  if(error)return alert(error.message);
+
  el("newItemName").value="";
- await loadCatalog();renderSettings();
+ await loadCatalog();
+ renderSettings();
 }
+
 async function renameItem(item){
  const name=prompt("اسم الصنف الجديد:",item.name);
  if(!name||!name.trim())return;
+
+ const unit=prompt("الوحدة:",item.unit||"قطعة");
+ if(unit===null)return;
+
  const {error}=await db.from("branch_catalog_items")
-  .update({name:name.trim(),updated_at:new Date().toISOString()}).eq("id",item.id);
+  .update({
+   name:name.trim(),
+   unit:unit.trim()||"قطعة",
+   updated_at:new Date().toISOString()
+  }).eq("id",item.id);
+
  if(error)return alert(error.message);
- await loadCatalog();renderSettings();
+
+ await loadCatalog();
+ renderSettings();
 }
+
 async function deleteItem(item){
- if(!confirm("سيتم إخفاء الصنف من الجرد الجديد. التقارير القديمة ستظل محفوظة. متأكد؟"))return;
+ if(!confirm("حذف الصنف من الجرد الجديد؟ التقارير القديمة ستظل محفوظة."))return;
+
  const {error}=await db.from("branch_catalog_items")
   .update({is_active:false}).eq("id",item.id);
+
  if(error)return alert(error.message);
- await loadCatalog();renderSettings();
+
+ await loadCatalog();
+ renderSettings();
 }
+
+async function moveItem(item,direction){
+ const group=items.filter(x=>x.category_id===item.category_id);
+ const index=group.findIndex(x=>x.id===item.id);
+ const other=group[index+direction];
+ if(!other)return;
+
+ const first=await db.from("branch_catalog_items")
+  .update({sort_order:other.sort_order}).eq("id",item.id);
+
+ const second=await db.from("branch_catalog_items")
+  .update({sort_order:item.sort_order}).eq("id",other.id);
+
+ if(first.error||second.error)return alert(first.error?.message||second.error?.message);
+
+ await loadCatalog();
+ renderSettings();
+}
+
+/* REPORT */
 
 function collectLines(){
  const result=[];
+
  document.querySelectorAll(".inventory-row[data-item-id]").forEach(row=>{
   const item=items.find(x=>x.id===row.dataset.itemId);
   if(!item)return;
+
   const category=categories.find(x=>x.id===item.category_id);
+
   const received=safeNumber(row.querySelector('[data-field="received"]').value);
   const fresh=safeNumber(row.querySelector('[data-field="new"]').value);
   const disbursed=safeNumber(row.querySelector('[data-field="disbursed"]').value);
-  if(received<0||fresh<0||disbursed<0)throw new Error("الكميات لا يمكن أن تكون بالسالب.");
+
+  if(received<0||fresh<0||disbursed<0){
+   throw new Error("الكميات لا يمكن أن تكون بالسالب.");
+  }
+
   result.push({
-   item_id:item.id,catalog_item_id:item.id,
+   item_id:item.id,
+   catalog_item_id:item.id,
    category_name_snapshot:category?.name||"",
-   item_name_snapshot:item.name,unit_snapshot:item.unit||"قطعة",
-   quantity_received:received,quantity_new:fresh,
+   item_name_snapshot:item.name,
+   unit_snapshot:item.unit||"قطعة",
+   quantity_received:received,
+   quantity_new:fresh,
    quantity_disbursed:disbursed,
    custom_values:{},
    notes:row.querySelector('[data-field="notes"]').value.trim(),
    sort_order:item.sort_order||0
   });
  });
+
  if(!result.length)throw new Error("لا توجد أصناف في التقرير.");
+
  return result;
 }
 
 async function submitReport(){
  const btn=el("submitBtn");
+
  try{
-  if(!recipientUnlocked||!disburserUnlocked)
+  if(!recipientUnlocked||!disburserUnlocked){
    throw new Error("افتح قفل المستلم وقفل المسلم قبل إرسال التقرير.");
+  }
+
   const date=el("inventoryDate").value;
   if(!date)throw new Error("اختر تاريخ الجرد.");
   if(date>today)throw new Error("لا يمكن اختيار تاريخ مستقبلي.");
+
   const lines=collectLines();
-  btn.disabled=true;btn.textContent="جاري حفظ التقرير...";
+
+  btn.disabled=true;
+  btn.textContent="جاري حفظ التقرير...";
 
   let reportId=editingReportId;
+
   const reportData={
-   branch_id:currentBranch.id,created_by:currentUser.id,
-   inventory_date:date,report_date:date,status:"draft",
+   branch_id:currentBranch.id,
+   created_by:currentUser.id,
+   inventory_date:date,
+   report_date:date,
+   status:"draft",
    branch_name_snapshot:currentBranch.branch_name||currentBranch.name||"فرع",
    manager_name_snapshot:currentBranch.manager_name||"",
    manager_phone_snapshot:currentBranch.manager_phone||"",
@@ -635,121 +990,207 @@ async function submitReport(){
   };
 
   if(reportId){
-   const {error}=await db.from("inventory_reports").update(reportData)
-    .eq("id",reportId).eq("branch_id",currentBranch.id);
+   const {error}=await db.from("inventory_reports")
+    .update(reportData)
+    .eq("id",reportId)
+    .eq("branch_id",currentBranch.id);
+
    if(error)throw error;
+
    const {error:delError}=await db.from("inventory_report_items")
     .delete().eq("report_id",reportId);
+
    if(delError)throw delError;
+
   }else{
    const {data,error}=await db.from("inventory_reports")
     .insert(reportData).select().single();
+
    if(error)throw error;
    reportId=data.id;
   }
 
   const {error:lineError}=await db.from("inventory_report_items")
    .insert(lines.map(x=>({...x,report_id:reportId})));
+
   if(lineError)throw lineError;
 
   const {error:submitError}=await db.from("inventory_reports")
-   .update({status:"pending",submitted_at:new Date().toISOString()})
-   .eq("id",reportId).eq("branch_id",currentBranch.id);
+   .update({
+    status:"pending",
+    submitted_at:new Date().toISOString()
+   })
+   .eq("id",reportId)
+   .eq("branch_id",currentBranch.id);
+
   if(submitError)throw submitError;
 
   editingReportId=null;
   el("reportNotes").value="";
   el("inventoryDate").value=today;
+
+  recipientUnlocked=false;
+  disburserUnlocked=false;
+
   message("submitMessage","تم إرسال التقرير للإدارة بنجاح.",true);
-  recipientUnlocked=false;disburserUnlocked=false;
-  await loadCatalog();await loadHistory();
+
+  await loadCatalog();
+  await loadHistory();
 
  }catch(e){
-  console.error(e);message("submitMessage",e.message||"حدث خطأ أثناء إرسال التقرير.");
- }finally{btn.disabled=false;btn.textContent="إرسال التقرير للإدارة"}
+  console.error(e);
+  message("submitMessage",e.message||"حدث خطأ أثناء إرسال التقرير.");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="إرسال التقرير للإدارة";
+ }
 }
 
+/* HISTORY */
+
 async function loadHistory(){
- const area=el("historyArea");area.textContent="جاري تحميل التقارير...";
- const {data,error}=await db.from("inventory_reports").select("*")
-  .eq("branch_id",currentBranch.id).order("created_at",{ascending:false});
- if(error){area.textContent=error.message;return}
+ const area=el("historyArea");
+ area.textContent="جاري تحميل التقارير...";
+
+ const {data,error}=await db.from("inventory_reports")
+  .select("*")
+  .eq("branch_id",currentBranch.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  area.textContent=error.message;
+  return;
+ }
+
  area.innerHTML="";
- if(!data?.length){area.textContent="لا توجد تقارير سابقة.";return}
+
+ if(!data?.length){
+  area.textContent="لا توجد تقارير سابقة.";
+  return;
+ }
 
  for(const report of data){
-  const box=document.createElement("div");box.className="report-card";
+  const box=document.createElement("div");
+  box.className="report-card";
+
   const title=document.createElement("h3");
   title.textContent="تقرير "+(report.inventory_date||report.report_date||"-");
-  const status=document.createElement("span");status.className="badge "+report.status;
+
+  const status=document.createElement("span");
+  status.className="badge "+report.status;
   status.textContent=({
-   draft:"مسودة",pending:"قيد المراجعة",approved:"معتمد",rejected:"مرفوض"
+   draft:"مسودة",
+   pending:"قيد المراجعة",
+   approved:"معتمد",
+   rejected:"مرفوض"
   })[report.status]||report.status;
+
   box.append(title,status);
 
   if(report.notes){
-   const notes=document.createElement("p");notes.textContent="ملاحظات: "+report.notes;box.append(notes);
+   const notes=document.createElement("p");
+   notes.textContent="ملاحظات: "+report.notes;
+   box.append(notes);
   }
+
   if(report.rejection_reason){
-   const reason=document.createElement("div");reason.className="notice";
-   reason.textContent="سبب الرفض: "+report.rejection_reason;box.append(reason);
+   const reason=document.createElement("div");
+   reason.className="notice";
+   reason.textContent="سبب الرفض: "+report.rejection_reason;
+   box.append(reason);
   }
+
   if(report.status==="rejected"||report.status==="draft"){
-   const edit=document.createElement("button");edit.className="btn";
+   const edit=document.createElement("button");
+   edit.className="btn";
    edit.textContent="تعديل التقرير";
    edit.onclick=()=>editReport(report.id);
    box.append(edit);
   }
-  const details=document.createElement("button");details.className="btn secondary";
+
+  const details=document.createElement("button");
+  details.className="btn secondary";
   details.textContent="عرض التفاصيل";
   details.onclick=()=>showReportDetails(report.id,box);
   box.append(details);
+
   area.append(box);
  }
 }
 
 async function showReportDetails(id,box){
  const old=box.querySelector(".report-details");
- if(old){old.remove();return}
+ if(old){
+  old.remove();
+  return;
+ }
+
  const {data,error}=await db.from("inventory_report_items")
-  .select("*").eq("report_id",id).order("sort_order");
+  .select("*")
+  .eq("report_id",id)
+  .order("sort_order");
+
  if(error)return alert(error.message);
- const table=document.createElement("div");table.className="report-details";
+
+ const table=document.createElement("div");
+ table.className="report-details";
+
  (data||[]).forEach(line=>{
-  const row=document.createElement("div");row.className="report-card";
+  const row=document.createElement("div");
+  row.className="report-card";
+
   row.textContent=
    line.category_name_snapshot+" | "+line.item_name_snapshot+
    " | المستلم: "+line.quantity_received+
    " | الجديد: "+line.quantity_new+
    " | المسلم: "+line.quantity_disbursed+
    " | المتبقي: "+line.quantity_remaining;
+
   table.append(row);
  });
+
  box.append(table);
 }
 
 async function editReport(id){
  const {data:report,error}=await db.from("inventory_reports")
-  .select("*").eq("id",id).eq("branch_id",currentBranch.id).single();
+  .select("*")
+  .eq("id",id)
+  .eq("branch_id",currentBranch.id)
+  .single();
+
  if(error)return alert(error.message);
- if(!["rejected","draft"].includes(report.status))
+
+ if(!["rejected","draft"].includes(report.status)){
   return alert("لا يمكن تعديل هذا التقرير.");
+ }
+
  const {data:lines,error:lineError}=await db.from("inventory_report_items")
   .select("*").eq("report_id",id);
+
  if(lineError)return alert(lineError.message);
 
  editingReportId=id;
+
  el("inventoryDate").value=report.inventory_date;
  el("reportNotes").value=report.notes||"";
- recipientUnlocked=true;disburserUnlocked=true;
+
+ recipientUnlocked=true;
+ disburserUnlocked=true;
+
  renderCatalog(lines||[]);
  showTab("inventory",document.querySelector(".nav-btn"));
+
  message("submitMessage","أنت تعدّل تقريرًا سابقًا. بعد الإرسال سيعود للمراجعة.");
 }
 
-db.auth.onAuthStateChange((event)=>{
- if(event==="SIGNED_OUT"){currentUser=null;currentBranch=null}
+db.auth.onAuthStateChange(event=>{
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+  currentBranch=null;
+ }
 });
+
 restoreSession();
 </script>
 </body>
