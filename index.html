@@ -2,124 +2,119 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1455a0">
-<title>SALMA | Branch Inventory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#155eef">
+<title>SALMA | Branch System</title>
+<link rel="icon" href="Salma-logo.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-    --blue:#1455a0;--blue2:#0d3970;--light:#f3f7fc;
-    --white:#fff;--text:#1d2939;--muted:#667085;
-    --border:#e4eaf2;--green:#16834a;--red:#d92d20;
-    --orange:#c77a10;
+ --blue:#155eef;--blue-dark:#123d82;--bg:#f3f6fb;
+ --white:#fff;--text:#182230;--muted:#667085;
+ --border:#e4eaf2;--green:#039855;--red:#d92d20;
+ --orange:#f79009;--shadow:0 4px 18px #1018280d;
 }
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:var(--light);color:var(--text)}
+body{margin:0;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:none}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
 header{
-    background:linear-gradient(120deg,var(--blue2),var(--blue));
-    color:white;padding:18px 5%;display:flex;align-items:center;
-    justify-content:space-between;gap:15px;flex-wrap:wrap
+ background:linear-gradient(120deg,var(--blue-dark),var(--blue));
+ color:white;padding:15px 22px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap
 }
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:12px;padding:4px}
-.brand h2{margin:0;font-size:21px}
+.brand h2{margin:0;font-size:20px}
 .brand small{opacity:.8}
-.container{width:min(1100px,94%);margin:25px auto}
+.container{width:min(1100px,94%);margin:22px auto}
 .card{
-    background:white;padding:22px;border-radius:16px;margin-bottom:20px;
-    border:1px solid var(--border);box-shadow:0 3px 15px #102f5010
+ background:white;border:1px solid var(--border);border-radius:16px;
+ padding:20px;margin-bottom:18px;box-shadow:var(--shadow)
 }
 h2,h3{margin-top:0}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 5px}
 input,textarea,select{
-    width:100%;padding:12px;border:1px solid var(--border);
-    border-radius:9px;margin-top:7px;outline:none;background:white
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:9px;background:white;outline:none
 }
-input:focus,textarea:focus{border-color:var(--blue)}
-label{display:block;font-weight:bold;margin-top:14px;font-size:14px}
-.btn{padding:12px 18px;border-radius:9px;background:var(--blue);color:white;font-weight:bold;margin-top:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.btn{
+ background:var(--blue);color:white;padding:11px 17px;
+ border-radius:9px;font-weight:bold;margin:5px 0
+}
 .btn:hover{opacity:.9}
-.btn.secondary{background:#eaf1fa;color:var(--blue)}
-.btn.danger{background:var(--red)}
-.btn.green{background:var(--green)}
+.btn.secondary{background:#eaf1ff;color:var(--blue)}
+.btn.green{background:var(--green);color:white}
+.btn.danger{background:var(--red);color:white}
+.btn.orange{background:var(--orange);color:white}
 .btn.full{width:100%}
-.hidden{display:none!important}
-.login-box{max-width:430px;margin:65px auto}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.info-item{background:#f4f8fd;padding:14px;border-radius:10px}
-.info-item small{display:block;color:var(--muted);margin-bottom:6px}
-.category{border:1px solid var(--border);border-radius:12px;margin:18px 0;overflow:hidden}
-.category-title{background:#edf4fc;padding:14px;color:var(--blue2);font-weight:bold}
-.item{padding:15px;border-top:1px solid var(--border)}
-.item-name{font-weight:bold;margin-bottom:5px}
-.item-unit{font-size:12px;color:var(--muted)}
-.item-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.item-fields label{margin-top:8px}
-.item-fields input{margin-top:5px}
-.badge{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.pending{color:#8a5a00;background:#fff1cc}
-.approved{color:#087443;background:#d9f8e8}
-.rejected{color:#b42318;background:#fee4e2}
-.draft{color:#475467;background:#eaecf0}
-.report{padding:15px;border:1px solid var(--border);border-radius:12px;margin-top:12px}
-.report-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.notice{padding:13px;border-radius:9px;background:#fff5df;color:#805500;margin:12px 0}
-.success-notice{background:#e1f8eb;color:#087443}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.login-box{max-width:420px;margin:65px auto}
 .error{color:var(--red);font-size:13px;margin-top:10px}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-
-/* NAVIGATION */
-.branch-navigation{
-    position:fixed;right:0;top:0;bottom:0;width:225px;
-    background:white;padding:25px 14px;z-index:1000;
-    box-shadow:-3px 0 18px #00000012;
-    display:flex;flex-direction:column;gap:12px
+.notice{padding:13px;border-radius:10px;background:#fff4d6;color:#805500;margin:12px 0}
+.success{background:#dcfae6;color:#067647}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.info-item{background:#f4f7fc;border-radius:10px;padding:14px}
+.info-item small{display:block;color:var(--muted);margin-bottom:6px}
+.navigation{
+ position:fixed;right:0;top:0;bottom:0;width:220px;
+ background:white;padding:22px 13px;z-index:50;
+ box-shadow:-3px 0 18px #00000010;
+ display:flex;flex-direction:column;gap:10px
 }
-.branch-navigation .nav-title{
-    color:var(--blue);font-size:20px;font-weight:bold;
-    text-align:center;padding:12px 5px 22px;
-    border-bottom:1px solid var(--border);margin-bottom:10px
+.nav-title{text-align:center;color:var(--blue);font-weight:bold;font-size:19px;padding:15px 5px 25px}
+.nav-btn{
+ background:#edf3fc;color:#344054;padding:14px;border-radius:10px;
+ text-align:right;font-weight:bold;display:flex;gap:10px;align-items:center
 }
-.branch-navigation .tab{
-    background:#e7eef8;color:var(--blue);
-    padding:14px;border-radius:10px;font-weight:bold;
-    display:flex;align-items:center;gap:12px;text-align:right;
-    transition:.25s
+.nav-btn.active{background:var(--blue);color:white}
+#appSection{width:min(1100px,calc(100% - 250px));margin:22px 240px 22px auto}
+.page{animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 13px}
+.page-tab{
+ flex:0 0 auto;padding:11px 17px;border-radius:10px;
+ background:#e8eef8;color:#344054;font-weight:bold
 }
-.branch-navigation .tab.active{
-    background:var(--blue);color:white;
-    box-shadow:0 4px 12px #1455a035
+.page-tab.active{background:var(--blue);color:white}
+.inventory-box{border:1px solid var(--border);border-radius:13px;overflow:hidden;margin:12px 0}
+.inventory-title{background:#edf4ff;color:var(--blue-dark);padding:15px;font-weight:bold}
+.inventory-row{padding:15px;border-top:1px solid var(--border)}
+.item-name{font-weight:bold;font-size:15px}
+.item-unit{font-size:12px;color:var(--muted);margin-top:4px}
+.fields-grid{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:10px;margin-top:10px}
+.fields-grid label{font-size:12px}
+.fields-grid input{padding:10px}
+.remaining{
+ background:#eafaf0;border:1px solid #b7ebc6;color:#067647;
+ border-radius:9px;padding:10px;text-align:center;font-weight:bold;
+ margin-top:10px
 }
-.branch-navigation .tab:hover{transform:translateX(-3px)}
-#appSection{width:min(1100px,calc(100% - 260px));margin:25px 245px 25px auto}
-.branch-page-enter{animation:branchEnter .3s ease}
-@keyframes branchEnter{
-    from{opacity:0;transform:translateY(10px)}
-    to{opacity:1;transform:translateY(0)}
-}
-
+.locked{background:#f2f4f7!important;color:#667085!important}
+.lock-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge.pending{background:#fff1cc;color:#8a5a00}
+.badge.approved{background:#d9f8e8;color:#087443}
+.badge.rejected{background:#fee4e2;color:#b42318}
+.badge.draft{background:#eaecf0;color:#475467}
+.report-card{border:1px solid var(--border);border-radius:12px;padding:15px;margin:12px 0}
+.row-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.settings-section{border:1px solid var(--border);padding:15px;border-radius:12px;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 @media(max-width:900px){
-    .branch-navigation{
-        top:auto;bottom:0;right:0;left:0;width:100%;
-        height:75px;padding:7px 10px;flex-direction:row;
-        justify-content:space-around;gap:7px;
-        box-shadow:0 -3px 18px #00000015
-    }
-    .branch-navigation .nav-title{display:none}
-    .branch-navigation .tab{
-        flex:1;margin:0;padding:9px 4px;
-        justify-content:center;flex-direction:column;
-        gap:4px;font-size:12px;text-align:center
-    }
-    .branch-navigation .tab:hover{transform:none}
-    #appSection{width:94%;margin:20px auto;padding-bottom:85px}
+ .navigation{top:auto;bottom:0;right:0;left:0;width:100%;height:72px;
+  padding:6px;flex-direction:row;justify-content:space-around}
+ .nav-title{display:none}
+ .nav-btn{flex:1;justify-content:center;flex-direction:column;gap:3px;
+  padding:8px 3px;font-size:12px;text-align:center}
+ #appSection{width:94%;margin:18px auto;padding-bottom:85px}
 }
 @media(max-width:600px){
-    .card{padding:16px}
-    header{padding:15px}
-    .brand h2{font-size:17px}
+ header{padding:12px}.brand h2{font-size:17px}
+ .card{padding:15px}.fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -127,74 +122,123 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <body>
 
 <header>
-    <div class="brand">
-        <img src="Salma-logo.png" alt="SALMA Logo">
-        <div>
-            <h2>SALMA INVENTORY</h2>
-            <small>Branch Management System</small>
-        </div>
-    </div>
-    <button id="logoutBtn" class="btn danger hidden" onclick="logout()">تسجيل الخروج</button>
+ <div class="brand">
+  <img src="Salma-logo.png" alt="SALMA">
+  <div><h2>SALMA INVENTORY</h2><small>Branch Management System</small></div>
+ </div>
+ <button id="logoutBtn" class="btn danger hidden" onclick="logout()">تسجيل الخروج</button>
 </header>
 
 <section id="loginSection" class="container">
-    <div class="card login-box">
-        <h2>تسجيل دخول الفرع</h2>
-        <p style="color:var(--muted)">أدخل بيانات الحساب المخصصة لفرعك.</p>
-        <label>اسم المستخدم</label>
-        <input id="username" type="text" placeholder="Username" autocomplete="username">
-        <label>كلمة المرور</label>
-        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-        <button class="btn full" onclick="login()" id="loginBtn">تسجيل الدخول</button>
-        <div id="loginError" class="error"></div>
-    </div>
+ <div class="card login-box">
+  <h2>تسجيل دخول الفرع</h2>
+  <p style="color:var(--muted)">أدخل بيانات الحساب المخصصة لفرعك.</p>
+  <label>اسم المستخدم</label>
+  <input id="username" autocomplete="username" placeholder="اسم المستخدم">
+  <label>كلمة المرور</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+  <button class="btn full" id="loginBtn" onclick="login()">تسجيل الدخول</button>
+  <div id="loginError" class="error"></div>
+ </div>
 </section>
 
-<main id="appSection" class="container hidden">
+<main id="appSection" class="hidden">
 
-    <section class="card">
-        <h2>بيانات الفرع</h2>
-        <div class="info-grid">
-            <div class="info-item"><small>اسم الفرع</small><strong id="branchName">-</strong></div>
-            <div class="info-item"><small>اسم المدير</small><strong id="managerName">-</strong></div>
-            <div class="info-item"><small>رقم الهاتف</small><strong id="managerPhone">-</strong></div>
-            <div class="info-item"><small>تاريخ اليوم</small><strong id="todayDate">-</strong></div>
-        </div>
-    </section>
+ <nav class="navigation">
+  <div class="nav-title">SALMA BRANCH</div>
+  <button class="nav-btn active" onclick="showTab('inventory',this)">📦<span>الجرد اليومي</span></button>
+  <button class="nav-btn" onclick="showTab('history',this)">📋<span>سجل التقارير</span></button>
+  <button class="nav-btn" onclick="showTab('settings',this)">⚙️<span>الإعدادات</span></button>
+ </nav>
 
-    <nav class="branch-navigation">
-        <div class="nav-title">SALMA BRANCH</div>
-        <button class="tab active" onclick="showTab('inventory',this)">
-            <span>📦</span><span>الجرد اليومي</span>
-        </button>
-        <button class="tab" onclick="showTab('history',this)">
-            <span>📋</span><span>سجل التقارير</span>
-        </button>
-    </nav>
+ <section class="card">
+  <h2>بيانات الفرع</h2>
+  <div class="info-grid">
+   <div class="info-item"><small>اسم الفرع</small><strong id="branchName">-</strong></div>
+   <div class="info-item"><small>اسم المدير</small><strong id="managerName">-</strong></div>
+   <div class="info-item"><small>رقم الهاتف</small><strong id="managerPhone">-</strong></div>
+   <div class="info-item"><small>تاريخ اليوم</small><strong id="todayDate">-</strong></div>
+  </div>
+ </section>
 
-    <section id="inventoryTab" class="branch-page-enter">
-        <div class="card">
-            <h2>الجرد اليومي</h2>
-            <div id="editNotice" class="notice hidden">
-                أنت تعدّل تقريرًا مرفوضًا. بعد التعديل يمكنك إرساله للمراجعة مرة أخرى.
-            </div>
-            <label>تاريخ الجرد</label>
-            <input type="date" id="inventoryDate">
-            <label>ملاحظات عامة</label>
-            <textarea id="reportNotes" rows="3" placeholder="اكتب أي ملاحظات عامة هنا..."></textarea>
-            <div id="catalogArea">جاري تحميل الأصناف...</div>
-            <button class="btn green full" onclick="submitReport()" id="submitBtn">إرسال التقرير للإدارة</button>
-            <div id="submitMessage"></div>
-        </div>
-    </section>
+ <section id="inventoryTab" class="page">
+  <div class="card">
+   <h2>الجرد اليومي</h2>
+   <div class="notice">افتح قفل المستلم أو المسلم باستخدام الرقم السري الخاص به لتعديل الكميات.</div>
 
-    <section id="historyTab" class="hidden">
-        <div class="card">
-            <h2>سجل التقارير السابقة</h2>
-            <div id="historyArea">جاري تحميل التقارير...</div>
-        </div>
-    </section>
+   <div class="lock-row">
+    <button class="btn secondary" onclick="unlockField('recipient')">🔓 فتح المستلم</button>
+    <button class="btn secondary" onclick="lockField('recipient')">🔒 قفل المستلم</button>
+    <button class="btn secondary" onclick="unlockField('disburser')">🔓 فتح المسلم</button>
+    <button class="btn secondary" onclick="lockField('disburser')">🔒 قفل المسلم</button>
+   </div>
 
+   <label>تاريخ الجرد</label>
+   <input type="date" id="inventoryDate">
+   <label>ملاحظات عامة</label>
+   <textarea id="reportNotes" rows="2" placeholder="ملاحظات التقرير..."></textarea>
+
+   <div id="catalogArea">جاري تحميل الصفحات...</div>
+
+   <button class="btn green full" id="submitBtn" onclick="submitReport()">إرسال التقرير للإدارة</button>
+   <div id="submitMessage"></div>
+  </div>
+ </section>
+
+ <section id="historyTab" class="page hidden">
+  <div class="card">
+   <h2>سجل التقارير السابقة</h2>
+   <div id="historyArea">جاري تحميل التقارير...</div>
+  </div>
+ </section>
+
+ <section id="settingsTab" class="page hidden">
+  <div class="card">
+   <h2>إعدادات الفرع</h2>
+   <div id="settingsLocked">
+    <p>الإعدادات محمية برقم سري.</p>
+    <button class="btn" onclick="unlockSettings()">فتح الإعدادات</button>
+   </div>
+   <div id="settingsContent" class="hidden">
+    <div class="settings-section">
+     <h3>إدارة الصفحات</h3>
+     <label>اسم الصفحة الجديدة</label>
+     <input id="newCategoryName" placeholder="اسم الصفحة">
+     <button class="btn green" onclick="addCategory()">إضافة صفحة</button>
+     <div id="settingsCategories"></div>
+    </div>
+
+    <div class="settings-section">
+     <h3>إضافة صنف</h3>
+     <label>الصفحة</label>
+     <select id="newItemCategory"></select>
+     <label>اسم الصنف</label>
+     <input id="newItemName" placeholder="اسم الصنف">
+     <label>الوحدة</label>
+     <input id="newItemUnit" value="قطعة" placeholder="قطعة / كجم / عبوة">
+     <button class="btn green" onclick="addItem()">إضافة الصنف</button>
+    </div>
+
+    <div class="settings-section">
+     <h3>تغيير الأرقام السرية</h3>
+     <label>نوع الرقم السري</label>
+     <select id="pinType">
+      <option value="recipient">المستلم</option>
+      <option value="disburser">المسلم</option>
+      <option value="settings">الإعدادات</option>
+     </select>
+     <label>الرقم السري الحالي</label>
+     <input id="oldPin" type="password" inputmode="numeric">
+     <label>الرقم السري الجديد</label>
+     <input id="newPin" type="password" inputmode="numeric">
+     <button class="btn" onclick="changePin()">تغيير الرقم السري</button>
+     <div id="pinMessage"></div>
+    </div>
+
+    <button class="btn danger" onclick="lockSettings()">قفل الإعدادات</button>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer>SALMA COFFEE BREAK © 2026</footer>
@@ -204,520 +248,508 @@ const SUPABASE_URL="https://kpyjlylspdvqsrupdenw.supabase.co";
 const SUPABASE_KEY="sb_publishable_xYZHKgLikccmMv82ZR1uCA_59-7Lyv8";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null;
-let currentBranch=null;
-let categories=[];
-let items=[];
-let customFields=[];
+let currentUser=null,currentBranch=null;
+let categories=[],items=[];
+let recipientUnlocked=false,disburserUnlocked=false,settingsUnlocked=false;
 let editingReportId=null;
-let editingReportStatus=null;
 
-const today=new Date().toISOString().slice(0,10);
+const today=new Date().toLocaleDateString("en-CA");
 document.getElementById("inventoryDate").value=today;
 document.getElementById("todayDate").textContent=today;
 
-// LOGIN
+function el(id){return document.getElementById(id)}
+function message(id,text,good=false){
+ el(id).textContent=text;
+ el(id).className=good?"notice success":"notice";
+}
+function safeNumber(v){return v===""?0:Number(v)||0}
+
 async function login(){
-    const username=document.getElementById("username").value.trim();
-    const password=document.getElementById("password").value;
-    const errorBox=document.getElementById("loginError");
-    const button=document.getElementById("loginBtn");
-
-    errorBox.textContent="";
-    if(!username||!password){
-        errorBox.textContent="من فضلك أدخل اسم المستخدم وكلمة المرور.";
-        return;
-    }
-
-    button.disabled=true;
-    button.textContent="جاري تسجيل الدخول...";
-
-    try{
-        const {data,error}=await db.functions.invoke("branch-login",{
-            body:{username,password}
-        });
-
-        if(error) throw error;
-        if(!data||!data.session) throw new Error(data?.message||"بيانات الدخول غير صحيحة.");
-
-        const {error:sessionError}=await db.auth.setSession({
-            access_token:data.session.access_token,
-            refresh_token:data.session.refresh_token
-        });
-
-        if(sessionError) throw sessionError;
-        await loadUserData(data.branch);
-
-    }catch(error){
-        console.error(error);
-        errorBox.textContent=error.message||"حدث خطأ أثناء تسجيل الدخول.";
-    }finally{
-        button.disabled=false;
-        button.textContent="تسجيل الدخول";
-    }
+ const username=el("username").value.trim().toLowerCase();
+ const password=el("password").value;
+ const btn=el("loginBtn");
+ el("loginError").textContent="";
+ if(!username||!password){el("loginError").textContent="أدخل اسم المستخدم وكلمة المرور.";return}
+ btn.disabled=true;btn.textContent="جاري الدخول...";
+ try{
+  const {data,error}=await db.functions.invoke("branch-login",{body:{username,password}});
+  if(error)throw error;
+  if(!data?.session)throw new Error(data?.message||"بيانات الدخول غير صحيحة.");
+  const {error:setError}=await db.auth.setSession({
+   access_token:data.session.access_token,
+   refresh_token:data.session.refresh_token
+  });
+  if(setError)throw setError;
+  await loadUserData(data.branch);
+ }catch(e){
+  console.error(e);el("loginError").textContent=e.message||"تعذر تسجيل الدخول.";
+ }finally{btn.disabled=false;btn.textContent="تسجيل الدخول"}
 }
 
-// RESTORE SESSION
 async function restoreSession(){
-    const {data}=await db.auth.getSession();
-    if(!data.session) return;
-
-    try{
-        await loadUserData(null);
-    }catch(error){
-        console.error(error);
-        await logout();
-    }
+ const {data}=await db.auth.getSession();
+ if(!data.session)return;
+ try{await loadUserData(null)}catch(e){console.error(e);await logout()}
 }
 
-// LOAD USER AND BRANCH
 async function loadUserData(branchFromLogin){
-    const {data:authData,error:authError}=await db.auth.getUser();
+ const {data:auth,error}=await db.auth.getUser();
+ if(error||!auth.user)throw new Error("تعذر التحقق من الحساب.");
+ currentUser=auth.user;
 
-    if(authError||!authData.user) throw new Error("تعذر التحقق من الحساب.");
-    currentUser=authData.user;
+ const {data:profile,error:pe}=await db.from("profiles")
+  .select("*").eq("id",currentUser.id).single();
+ if(pe)throw pe;
+ if(profile.role!=="branch"||!profile.is_active||!profile.branch_id)
+  throw new Error("الحساب ليس حساب فرع نشط.");
 
-    const {data:profile,error:profileError}=await db.from("profiles")
-        .select("*").eq("id",currentUser.id).single();
+ const {data:branch,error:be}=await db.from("branches")
+  .select("*").eq("id",profile.branch_id).single();
+ if(be&&!branchFromLogin)throw be;
+ currentBranch=branch||branchFromLogin;
+ if(!currentBranch)throw new Error("لم يتم العثور على بيانات الفرع.");
+ if(currentBranch.is_active===false||currentBranch.active===false)
+  throw new Error("هذا الفرع غير نشط.");
 
-    if(profileError) throw profileError;
+ el("branchName").textContent=currentBranch.branch_name||currentBranch.name||"-";
+ el("managerName").textContent=currentBranch.manager_name||"-";
+ el("managerPhone").textContent=currentBranch.manager_phone||"-";
+ el("loginSection").classList.add("hidden");
+ el("appSection").classList.remove("hidden");
+ el("logoutBtn").classList.remove("hidden");
 
-    if(profile.role!=="branch"||!profile.is_active||!profile.branch_id){
-        throw new Error("هذا الحساب ليس حساب فرع نشط.");
-    }
-
-    const {data:branch,error:branchError}=await db.from("branches")
-        .select("*").eq("id",profile.branch_id).single();
-
-    if(branchError){
-        if(!branchFromLogin) throw branchError;
-        currentBranch=branchFromLogin;
-    }else{
-        currentBranch=branch;
-    }
-
-    if(currentBranch.is_active===false||currentBranch.active===false){
-        throw new Error("هذا الفرع غير نشط.");
-    }
-
-    document.getElementById("branchName").textContent=currentBranch.branch_name||currentBranch.name||"-";
-    document.getElementById("managerName").textContent=currentBranch.manager_name||"-";
-    document.getElementById("managerPhone").textContent=currentBranch.manager_phone||"-";
-
-    document.getElementById("loginSection").classList.add("hidden");
-    document.getElementById("appSection").classList.remove("hidden");
-    document.getElementById("logoutBtn").classList.remove("hidden");
-
-    await loadCatalog();
-    await loadHistory();
+ await loadCatalog();
+ await loadHistory();
 }
 
-// LOAD INVENTORY CATALOG
-async function loadCatalog(){
-    const area=document.getElementById("catalogArea");
-    area.textContent="جاري تحميل الأصناف...";
-
-    const [categoryResult,itemResult,fieldResult]=await Promise.all([
-        db.from("inventory_categories").select("*").eq("is_active",true).order("sort_order"),
-        db.from("inventory_items").select("*").eq("is_active",true).order("sort_order"),
-        db.from("inventory_custom_fields").select("*").eq("is_active",true).order("sort_order")
-    ]);
-
-    if(categoryResult.error) throw categoryResult.error;
-    if(itemResult.error) throw itemResult.error;
-    if(fieldResult.error) throw fieldResult.error;
-
-    categories=categoryResult.data||[];
-    items=itemResult.data||[];
-    customFields=fieldResult.data||[];
-    renderCatalog();
-}
-
-// RENDER INVENTORY ITEMS
-function renderCatalog(savedLines=[]){
-    const area=document.getElementById("catalogArea");
-    area.innerHTML="";
-
-    if(!categories.length||!items.length){
-        area.textContent="لا توجد أصناف متاحة حاليًا. يرجى التواصل مع الإدارة.";
-        return;
-    }
-
-    const savedMap={};
-    savedLines.forEach(line=>savedMap[line.item_id]=line);
-
-    categories.forEach(category=>{
-        const categoryItems=items.filter(item=>item.category_id===category.id);
-        if(!categoryItems.length) return;
-
-        const categoryBox=document.createElement("div");
-        categoryBox.className="category";
-
-        const title=document.createElement("div");
-        title.className="category-title";
-        title.textContent=category.name;
-        categoryBox.appendChild(title);
-
-        categoryItems.forEach(item=>{
-            const saved=savedMap[item.id]||{};
-            const row=document.createElement("div");
-            row.className="item";
-            row.dataset.itemId=item.id;
-
-            const name=document.createElement("div");
-            name.className="item-name";
-            name.textContent=item.name;
-
-            const unit=document.createElement("div");
-            unit.className="item-unit";
-            unit.textContent="الوحدة: "+(item.unit||"-");
-
-            const fields=document.createElement("div");
-            fields.className="item-fields";
-
-            fields.appendChild(createNumberInput("الكمية المستلمة","received",saved.quantity_received));
-            fields.appendChild(createNumberInput("الكمية الموجودة","counted",saved.quantity_counted));
-
-            customFields.forEach(field=>{
-                const value=saved.custom_values?.[field.field_key];
-                const wrapper=document.createElement("div");
-                const label=document.createElement("label");
-                label.textContent=field.label+(field.is_required?" *":"");
-
-                let input;
-
-                if(field.field_type==="boolean"){
-                    input=document.createElement("input");
-                    input.type="checkbox";
-                    input.checked=value===true;
-                }else{
-                    input=document.createElement("input");
-                    input.type=field.field_type==="number"?"number":"text";
-                    input.value=value??"";
-                }
-
-                input.dataset.customKey=field.field_key;
-                input.dataset.required=field.is_required?"true":"false";
-                wrapper.append(label,input);
-                fields.appendChild(wrapper);
-            });
-
-            const notesWrapper=document.createElement("div");
-            const notesLabel=document.createElement("label");
-            const notesInput=document.createElement("input");
-            notesLabel.textContent="ملاحظات الصنف";
-            notesInput.placeholder="ملاحظات...";
-            notesInput.value=saved.notes||"";
-            notesInput.dataset.field="notes";
-            notesWrapper.append(notesLabel,notesInput);
-            fields.appendChild(notesWrapper);
-
-            row.append(name,unit,fields);
-            categoryBox.appendChild(row);
-        });
-
-        area.appendChild(categoryBox);
-    });
-}
-
-function createNumberInput(labelText,fieldName,value){
-    const wrapper=document.createElement("div");
-    const label=document.createElement("label");
-    label.textContent=labelText;
-
-    const input=document.createElement("input");
-    input.type="number";
-    input.min="0";
-    input.step="any";
-    input.placeholder="0";
-    input.dataset.field=fieldName;
-    input.value=value??"";
-
-    wrapper.append(label,input);
-    return wrapper;
-}
-
-// COLLECT INVENTORY DATA
-function collectInventory(){
-    const rows=document.querySelectorAll(".item");
-    const result=[];
-
-    for(const row of rows){
-        const itemId=row.dataset.itemId;
-        const receivedInput=row.querySelector('[data-field="received"]');
-        const countedInput=row.querySelector('[data-field="counted"]');
-        const notesInput=row.querySelector('[data-field="notes"]');
-
-        const received=receivedInput.value;
-        const counted=countedInput.value;
-
-        if(received===""||counted===""){
-            throw new Error("من فضلك أدخل الكمية المستلمة والكمية الموجودة لكل صنف.");
-        }
-
-        if(Number(received)<0||Number(counted)<0){
-            throw new Error("الكميات لا يمكن أن تكون بالسالب.");
-        }
-
-        const customValues={};
-        const customInputs=row.querySelectorAll("[data-custom-key]");
-
-        for(const input of customInputs){
-            const key=input.dataset.customKey;
-            let value;
-
-            if(input.type==="checkbox") value=input.checked;
-            else if(input.type==="number") value=input.value===""?null:Number(input.value);
-            else value=input.value.trim();
-
-            if(input.dataset.required==="true"&&(value===null||value==="")){
-                throw new Error("من فضلك أكمل الحقول المطلوبة.");
-            }
-
-            customValues[key]=value;
-        }
-
-        const item=items.find(x=>x.id===itemId);
-        const category=categories.find(x=>x.id===item.category_id);
-
-        result.push({
-            item_id:item.id,
-            category_name_snapshot:category?.name||"",
-            item_name_snapshot:item.name,
-            unit_snapshot:item.unit||"",
-            quantity_received:Number(received),
-            quantity_counted:Number(counted),
-            custom_values:customValues,
-            notes:notesInput.value.trim(),
-            sort_order:item.sort_order||0
-        });
-    }
-
-    if(!result.length) throw new Error("لا توجد أصناف لإرسالها.");
-    return result;
-}
-
-// SUBMIT REPORT
-async function submitReport(){
-    const button=document.getElementById("submitBtn");
-    const message=document.getElementById("submitMessage");
-    message.textContent="";
-
-    try{
-        const inventoryDate=document.getElementById("inventoryDate").value;
-        if(!inventoryDate) throw new Error("اختر تاريخ الجرد أولاً.");
-        if(inventoryDate>today) throw new Error("لا يمكن إرسال جرد بتاريخ مستقبلي.");
-
-        const lines=collectInventory();
-        button.disabled=true;
-        button.textContent="جاري إرسال التقرير...";
-
-        const reportData={
-            branch_id:currentBranch.id,
-            created_by:currentUser.id,
-            inventory_date:inventoryDate,
-            report_date:inventoryDate,
-            status:"pending",
-            branch_name_snapshot:currentBranch.branch_name||currentBranch.name,
-            manager_name_snapshot:currentBranch.manager_name||"",
-            manager_phone_snapshot:currentBranch.manager_phone||"",
-            manager_name:currentBranch.manager_name||"",
-            manager_phone:currentBranch.manager_phone||"",
-            notes:document.getElementById("reportNotes").value.trim(),
-            submitted_at:new Date().toISOString()
-        };
-
-        let reportId=editingReportId;
-
-        if(reportId){
-            const {error}=await db.from("inventory_reports")
-                .update(reportData).eq("id",reportId).eq("branch_id",currentBranch.id);
-            if(error) throw error;
-
-            const {error:deleteError}=await db.from("inventory_report_items")
-                .delete().eq("report_id",reportId);
-            if(deleteError) throw deleteError;
-        }else{
-            const {data,error}=await db.from("inventory_reports")
-                .insert(reportData).select().single();
-            if(error) throw error;
-            reportId=data.id;
-        }
-
-        const linesToInsert=lines.map(line=>({...line,report_id:reportId}));
-
-        const {error:linesError}=await db.from("inventory_report_items").insert(linesToInsert);
-        if(linesError) throw linesError;
-
-        editingReportId=null;
-        editingReportStatus=null;
-
-        document.getElementById("editNotice").classList.add("hidden");
-        document.getElementById("inventoryDate").value=today;
-        document.getElementById("reportNotes").value="";
-
-        await loadCatalog();
-        await loadHistory();
-
-        message.className="notice success-notice";
-        message.textContent="تم إرسال تقرير الجرد بنجاح إلى الإدارة.";
-
-    }catch(error){
-        console.error(error);
-        message.className="notice";
-        message.textContent=error.message||"حدث خطأ أثناء إرسال التقرير.";
-    }finally{
-        button.disabled=false;
-        button.textContent="إرسال التقرير للإدارة";
-    }
-}
-
-// LOAD REPORT HISTORY
-async function loadHistory(){
-    const area=document.getElementById("historyArea");
-    area.textContent="جاري تحميل التقارير...";
-
-    const {data,error}=await db.from("inventory_reports")
-        .select("*").eq("branch_id",currentBranch.id)
-        .order("inventory_date",{ascending:false});
-
-    if(error){
-        console.error(error);
-        area.textContent="تعذر تحميل سجل التقارير.";
-        return;
-    }
-
-    area.innerHTML="";
-
-    if(!data||!data.length){
-        area.textContent="لا توجد تقارير سابقة حتى الآن.";
-        return;
-    }
-
-    data.forEach(report=>{
-        const box=document.createElement("div");
-        box.className="report";
-
-        const top=document.createElement("div");
-        top.className="report-top";
-
-        const date=document.createElement("strong");
-        date.textContent=report.inventory_date||report.report_date||"-";
-
-        const status=document.createElement("span");
-        status.className="badge "+report.status;
-        status.textContent=statusName(report.status);
-
-        top.append(date,status);
-        box.appendChild(top);
-
-        if(report.notes){
-            const notes=document.createElement("p");
-            notes.textContent="ملاحظات: "+report.notes;
-            box.appendChild(notes);
-        }
-
-        if(report.status==="rejected"){
-            const reason=document.createElement("div");
-            reason.className="notice";
-            reason.textContent="سبب الرفض: "+(report.rejection_reason||"لم يتم تحديد السبب.");
-            box.appendChild(reason);
-
-            const editButton=document.createElement("button");
-            editButton.className="btn";
-            editButton.textContent="تعديل وإعادة الإرسال";
-            editButton.onclick=()=>editReport(report.id);
-            box.appendChild(editButton);
-        }
-
-        area.appendChild(box);
-    });
-}
-
-function statusName(status){
-    const names={
-        pending:"قيد المراجعة",
-        approved:"تمت الموافقة",
-        rejected:"مرفوض",
-        draft:"مسودة"
-    };
-    return names[status]||status;
-}
-
-// EDIT REJECTED REPORT
-async function editReport(reportId){
-    try{
-        const {data:report,error:reportError}=await db.from("inventory_reports")
-            .select("*").eq("id",reportId).eq("branch_id",currentBranch.id).single();
-
-        if(reportError) throw reportError;
-        if(report.status!=="rejected") throw new Error("يمكن تعديل التقارير المرفوضة فقط.");
-
-        const {data:lines,error:linesError}=await db.from("inventory_report_items")
-            .select("*").eq("report_id",reportId);
-
-        if(linesError) throw linesError;
-
-        editingReportId=reportId;
-        editingReportStatus=report.status;
-
-        document.getElementById("inventoryDate").value=report.inventory_date||report.report_date;
-        document.getElementById("reportNotes").value=report.notes||"";
-
-        renderCatalog(lines||[]);
-        document.getElementById("editNotice").classList.remove("hidden");
-
-        showTab("inventory",document.querySelector('.branch-navigation .tab'));
-
-        window.scrollTo({top:0,behavior:"smooth"});
-
-    }catch(error){
-        alert(error.message||"تعذر فتح التقرير.");
-    }
-}
-
-// NAVIGATION
-function showTab(tabName,button){
-    document.getElementById("inventoryTab").classList.toggle("hidden",tabName!=="inventory");
-    document.getElementById("historyTab").classList.toggle("hidden",tabName!=="history");
-
-    const target=document.getElementById(tabName+"Tab");
-    target.classList.remove("branch-page-enter");
-    void target.offsetWidth;
-    target.classList.add("branch-page-enter");
-
-    document.querySelectorAll(".branch-navigation .tab").forEach(tab=>{
-        tab.classList.remove("active");
-    });
-
-    if(button){
-        button.classList.add("active");
-    }else{
-        document.querySelectorAll(".branch-navigation .tab")[0]
-            .classList.toggle("active",tabName==="inventory");
-        document.querySelectorAll(".branch-navigation .tab")[1]
-            .classList.toggle("active",tabName==="history");
-    }
-
-    if(tabName==="history") loadHistory();
-}
-
-// LOGOUT
 async function logout(){
-    await db.auth.signOut();
-
-    currentUser=null;
-    currentBranch=null;
-
-    document.getElementById("appSection").classList.add("hidden");
-    document.getElementById("loginSection").classList.remove("hidden");
-    document.getElementById("logoutBtn").classList.add("hidden");
-
-    document.getElementById("password").value="";
-    document.getElementById("loginError").textContent="";
+ await db.auth.signOut();
+ location.reload();
 }
 
-// START APPLICATION
+function showTab(tab,button){
+ ["inventory","history","settings"].forEach(x=>el(x+"Tab").classList.add("hidden"));
+ el(tab+"Tab").classList.remove("hidden");
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(tab==="history")loadHistory();
+ if(tab==="settings")renderSettings();
+}
+
+async function loadCatalog(){
+ const area=el("catalogArea");
+ area.textContent="جاري تحميل الأصناف...";
+ const [c,i]=await Promise.all([
+  db.from("branch_catalog_categories").select("*").eq("branch_id",currentBranch.id)
+   .eq("is_active",true).order("sort_order"),
+  db.from("branch_catalog_items").select("*").eq("branch_id",currentBranch.id)
+   .eq("is_active",true).order("sort_order")
+ ]);
+ if(c.error)throw c.error;
+ if(i.error)throw i.error;
+ categories=c.data||[];items=i.data||[];
+ renderCatalog();
+}
+
+function renderCatalog(savedLines=[]){
+ const area=el("catalogArea");area.innerHTML="";
+ const savedMap={};
+ savedLines.forEach(x=>savedMap[x.catalog_item_id||x.item_id]=x);
+
+ if(!categories.length){area.textContent="لا توجد صفحات. أضف صفحة من الإعدادات.";return}
+
+ const tabs=document.createElement("div");tabs.className="page-tabs";
+ const content=document.createElement("div");
+ categories.forEach((cat,index)=>{
+  const tab=document.createElement("button");
+  tab.className="page-tab"+(index===0?" active":"");
+  tab.textContent=cat.name;
+  tab.onclick=()=>{
+   tabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+   tab.classList.add("active");
+   content.querySelectorAll(".category-page").forEach(p=>p.classList.add("hidden"));
+   content.children[index].classList.remove("hidden");
+  };
+  tabs.appendChild(tab);
+
+  const page=document.createElement("div");
+  page.className="category-page"+(index?" hidden":"");
+  const box=document.createElement("div");box.className="inventory-box";
+  const title=document.createElement("div");title.className="inventory-title";
+  title.textContent=cat.name;box.appendChild(title);
+
+  const group=items.filter(x=>x.category_id===cat.id);
+  if(!group.length){
+   const empty=document.createElement("div");empty.className="inventory-row";
+   empty.textContent="لا توجد أصناف في هذه الصفحة.";box.appendChild(empty);
+  }
+
+  group.forEach(item=>{
+   const saved=savedMap[item.id]||{};
+   const row=document.createElement("div");
+   row.className="inventory-row";row.dataset.itemId=item.id;
+
+   const name=document.createElement("div");name.className="item-name";name.textContent=item.name;
+   const unit=document.createElement("div");unit.className="item-unit";unit.textContent="الوحدة: "+(item.unit||"قطعة");
+
+   const grid=document.createElement("div");grid.className="fields-grid";
+   grid.append(
+    makeInput("المستلم","received",saved.quantity_received,recipientUnlocked),
+    makeInput("الجديد","new",saved.quantity_new,false),
+    makeInput("المسلم","disbursed",saved.quantity_disbursed,disburserUnlocked),
+    makeInput("ملاحظات","notes",saved.notes||"",true,"text")
+   );
+   const remaining=document.createElement("div");remaining.className="remaining";
+   remaining.dataset.remaining="1";
+   remaining.textContent="العدد المتبقي: "+calculateRow(row);
+   row.append(name,unit,grid,remaining);
+   row.querySelectorAll("input").forEach(input=>{
+    input.addEventListener("input",()=>updateRemaining(row));
+   });
+   box.appendChild(row);
+  });
+  page.appendChild(box);content.appendChild(page);
+ });
+ area.append(tabs,content);
+}
+
+function makeInput(labelText,key,value,enabled,type="number"){
+ const wrap=document.createElement("div");
+ const label=document.createElement("label");label.textContent=labelText;
+ const input=document.createElement("input");
+ input.type=type;input.dataset.field=key;
+ if(type==="number"){input.min="0";input.step="any";input.inputMode="decimal"}
+ input.value=value??"";
+ const locked=(key==="received"&&!recipientUnlocked)||(key==="disbursed"&&!disburserUnlocked);
+ input.disabled=locked;
+ if(locked)input.classList.add("locked");
+ if(key==="new")input.disabled=true,input.classList.add("locked");
+ if(key==="notes")input.disabled=false;
+ wrap.append(label,input);return wrap;
+}
+
+function calculateRow(row){
+ const received=safeNumber(row.querySelector('[data-field="received"]').value);
+ const fresh=safeNumber(row.querySelector('[data-field="new"]').value);
+ const disbursed=safeNumber(row.querySelector('[data-field="disbursed"]').value);
+ return received+fresh-disbursed;
+}
+function updateRemaining(row){
+ row.querySelector('[data-remaining]').textContent="العدد المتبقي: "+calculateRow(row);
+}
+
+async function unlockField(type){
+ const pin=prompt("أدخل الرقم السري لفتح "+(type==="recipient"?"المستلم":"المسلم"));
+ if(pin===null)return;
+ try{
+  const {data,error}=await db.functions.invoke("branch-locks",{
+   body:{action:"verify",type,pin}
+  });
+  if(error)throw error;
+  if(!data?.valid)throw new Error("الرقم السري غير صحيح.");
+  if(type==="recipient")recipientUnlocked=true;
+  else disburserUnlocked=true;
+  renderCatalog();
+  message("submitMessage","تم فتح القفل.");
+ }catch(e){alert(e.message||"تعذر التحقق من الرقم السري.")}
+}
+function lockField(type){
+ if(type==="recipient")recipientUnlocked=false;
+ else disburserUnlocked=false;
+ renderCatalog();
+}
+
+async function unlockSettings(){
+ const pin=prompt("أدخل الرقم السري للإعدادات");
+ if(pin===null)return;
+ try{
+  const {data,error}=await db.functions.invoke("branch-locks",{
+   body:{action:"verify",type:"settings",pin}
+  });
+  if(error)throw error;
+  if(!data?.valid)throw new Error("الرقم السري غير صحيح.");
+  settingsUnlocked=true;
+  el("settingsLocked").classList.add("hidden");
+  el("settingsContent").classList.remove("hidden");
+  renderSettings();
+ }catch(e){alert(e.message||"تعذر فتح الإعدادات")}
+}
+function lockSettings(){
+ settingsUnlocked=false;
+ el("settingsContent").classList.add("hidden");
+ el("settingsLocked").classList.remove("hidden");
+}
+
+async function changePin(){
+ const type=el("pinType").value;
+ const oldPin=el("oldPin").value;
+ const newPin=el("newPin").value;
+ if(!oldPin||!newPin)return message("pinMessage","أدخل الرقم الحالي والجديد.");
+ if(!/^\d{3,8}$/.test(newPin))return message("pinMessage","الرقم الجديد يجب أن يكون من 3 إلى 8 أرقام.");
+ try{
+  const {data,error}=await db.functions.invoke("branch-locks",{
+   body:{action:"change",type,old_pin:oldPin,new_pin:newPin}
+  });
+  if(error)throw error;
+  if(!data?.success)throw new Error(data?.message||"لم يتم تغيير الرقم.");
+  el("oldPin").value="";el("newPin").value="";
+  message("pinMessage","تم تغيير الرقم السري بنجاح.",true);
+ }catch(e){message("pinMessage",e.message||"تعذر تغيير الرقم السري.")}
+}
+
+function renderSettings(){
+ if(!settingsUnlocked)return;
+ const list=el("settingsCategories");list.innerHTML="";
+ const select=el("newItemCategory");select.innerHTML="";
+ categories.forEach(cat=>{
+  const option=document.createElement("option");option.value=cat.id;option.textContent=cat.name;
+  select.appendChild(option);
+
+  const row=document.createElement("div");row.className="report-card";
+  const title=document.createElement("strong");title.textContent=cat.name;
+  const actions=document.createElement("div");actions.className="row-actions";
+
+  const rename=document.createElement("button");rename.className="btn secondary";
+  rename.textContent="تغيير الاسم";
+  rename.onclick=()=>renameCategory(cat);
+
+  const del=document.createElement("button");del.className="btn danger";
+  del.textContent="حذف الصفحة";
+  del.onclick=()=>deleteCategory(cat);
+
+  actions.append(rename,del);row.append(title,actions);
+  const categoryItems=items.filter(x=>x.category_id===cat.id);
+  categoryItems.forEach(item=>{
+   const itemRow=document.createElement("div");itemRow.className="report-card";
+   itemRow.textContent=item.name+" — "+item.unit;
+   const edit=document.createElement("button");edit.className="btn secondary";
+   edit.textContent="تعديل";edit.onclick=()=>renameItem(item);
+   const remove=document.createElement("button");remove.className="btn danger";
+   remove.textContent="حذف";remove.onclick=()=>deleteItem(item);
+   itemRow.append(edit,remove);row.appendChild(itemRow);
+  });
+  list.appendChild(row);
+ });
+}
+
+async function addCategory(){
+ const name=el("newCategoryName").value.trim();
+ if(!name)return alert("اكتب اسم الصفحة.");
+ const {error}=await db.from("branch_catalog_categories").insert({
+  branch_id:currentBranch.id,name,sort_order:categories.length
+ });
+ if(error)return alert(error.message);
+ el("newCategoryName").value="";
+ await loadCatalog();renderSettings();
+}
+async function renameCategory(cat){
+ const name=prompt("اكتب الاسم الجديد:",cat.name);
+ if(!name||!name.trim())return;
+ const {error}=await db.from("branch_catalog_categories")
+  .update({name:name.trim(),updated_at:new Date().toISOString()}).eq("id",cat.id);
+ if(error)return alert(error.message);
+ await loadCatalog();renderSettings();
+}
+async function deleteCategory(cat){
+ if(!confirm("سيتم إخفاء الصفحة من الجرد. التقارير القديمة ستظل محفوظة. متأكد؟"))return;
+ const {error}=await db.from("branch_catalog_categories")
+  .update({is_active:false}).eq("id",cat.id);
+ if(error)return alert(error.message);
+ await loadCatalog();renderSettings();
+}
+async function addItem(){
+ const category_id=el("newItemCategory").value;
+ const name=el("newItemName").value.trim();
+ const unit=el("newItemUnit").value.trim()||"قطعة";
+ if(!category_id||!name)return alert("أكمل بيانات الصنف.");
+ const group=items.filter(x=>x.category_id===category_id);
+ const {error}=await db.from("branch_catalog_items").insert({
+  branch_id:currentBranch.id,category_id,name,unit,sort_order:group.length
+ });
+ if(error)return alert(error.message);
+ el("newItemName").value="";
+ await loadCatalog();renderSettings();
+}
+async function renameItem(item){
+ const name=prompt("اسم الصنف الجديد:",item.name);
+ if(!name||!name.trim())return;
+ const {error}=await db.from("branch_catalog_items")
+  .update({name:name.trim(),updated_at:new Date().toISOString()}).eq("id",item.id);
+ if(error)return alert(error.message);
+ await loadCatalog();renderSettings();
+}
+async function deleteItem(item){
+ if(!confirm("سيتم إخفاء الصنف من الجرد الجديد. التقارير القديمة ستظل محفوظة. متأكد؟"))return;
+ const {error}=await db.from("branch_catalog_items")
+  .update({is_active:false}).eq("id",item.id);
+ if(error)return alert(error.message);
+ await loadCatalog();renderSettings();
+}
+
+function collectLines(){
+ const result=[];
+ document.querySelectorAll(".inventory-row[data-item-id]").forEach(row=>{
+  const item=items.find(x=>x.id===row.dataset.itemId);
+  if(!item)return;
+  const category=categories.find(x=>x.id===item.category_id);
+  const received=safeNumber(row.querySelector('[data-field="received"]').value);
+  const fresh=safeNumber(row.querySelector('[data-field="new"]').value);
+  const disbursed=safeNumber(row.querySelector('[data-field="disbursed"]').value);
+  if(received<0||fresh<0||disbursed<0)throw new Error("الكميات لا يمكن أن تكون بالسالب.");
+  result.push({
+   item_id:item.id,catalog_item_id:item.id,
+   category_name_snapshot:category?.name||"",
+   item_name_snapshot:item.name,unit_snapshot:item.unit||"قطعة",
+   quantity_received:received,quantity_new:fresh,
+   quantity_disbursed:disbursed,
+   custom_values:{},
+   notes:row.querySelector('[data-field="notes"]').value.trim(),
+   sort_order:item.sort_order||0
+  });
+ });
+ if(!result.length)throw new Error("لا توجد أصناف في التقرير.");
+ return result;
+}
+
+async function submitReport(){
+ const btn=el("submitBtn");
+ try{
+  if(!recipientUnlocked||!disburserUnlocked)
+   throw new Error("افتح قفل المستلم وقفل المسلم قبل إرسال التقرير.");
+  const date=el("inventoryDate").value;
+  if(!date)throw new Error("اختر تاريخ الجرد.");
+  if(date>today)throw new Error("لا يمكن اختيار تاريخ مستقبلي.");
+  const lines=collectLines();
+  btn.disabled=true;btn.textContent="جاري حفظ التقرير...";
+
+  let reportId=editingReportId;
+  const reportData={
+   branch_id:currentBranch.id,created_by:currentUser.id,
+   inventory_date:date,report_date:date,status:"draft",
+   branch_name_snapshot:currentBranch.branch_name||currentBranch.name||"فرع",
+   manager_name_snapshot:currentBranch.manager_name||"",
+   manager_phone_snapshot:currentBranch.manager_phone||"",
+   manager_name:currentBranch.manager_name||"",
+   manager_phone:currentBranch.manager_phone||"",
+   notes:el("reportNotes").value.trim()
+  };
+
+  if(reportId){
+   const {error}=await db.from("inventory_reports").update(reportData)
+    .eq("id",reportId).eq("branch_id",currentBranch.id);
+   if(error)throw error;
+   const {error:delError}=await db.from("inventory_report_items")
+    .delete().eq("report_id",reportId);
+   if(delError)throw delError;
+  }else{
+   const {data,error}=await db.from("inventory_reports")
+    .insert(reportData).select().single();
+   if(error)throw error;
+   reportId=data.id;
+  }
+
+  const {error:lineError}=await db.from("inventory_report_items")
+   .insert(lines.map(x=>({...x,report_id:reportId})));
+  if(lineError)throw lineError;
+
+  const {error:submitError}=await db.from("inventory_reports")
+   .update({status:"pending",submitted_at:new Date().toISOString()})
+   .eq("id",reportId).eq("branch_id",currentBranch.id);
+  if(submitError)throw submitError;
+
+  editingReportId=null;
+  el("reportNotes").value="";
+  el("inventoryDate").value=today;
+  message("submitMessage","تم إرسال التقرير للإدارة بنجاح.",true);
+  recipientUnlocked=false;disburserUnlocked=false;
+  await loadCatalog();await loadHistory();
+
+ }catch(e){
+  console.error(e);message("submitMessage",e.message||"حدث خطأ أثناء إرسال التقرير.");
+ }finally{btn.disabled=false;btn.textContent="إرسال التقرير للإدارة"}
+}
+
+async function loadHistory(){
+ const area=el("historyArea");area.textContent="جاري تحميل التقارير...";
+ const {data,error}=await db.from("inventory_reports").select("*")
+  .eq("branch_id",currentBranch.id).order("created_at",{ascending:false});
+ if(error){area.textContent=error.message;return}
+ area.innerHTML="";
+ if(!data?.length){area.textContent="لا توجد تقارير سابقة.";return}
+
+ for(const report of data){
+  const box=document.createElement("div");box.className="report-card";
+  const title=document.createElement("h3");
+  title.textContent="تقرير "+(report.inventory_date||report.report_date||"-");
+  const status=document.createElement("span");status.className="badge "+report.status;
+  status.textContent=({
+   draft:"مسودة",pending:"قيد المراجعة",approved:"معتمد",rejected:"مرفوض"
+  })[report.status]||report.status;
+  box.append(title,status);
+
+  if(report.notes){
+   const notes=document.createElement("p");notes.textContent="ملاحظات: "+report.notes;box.append(notes);
+  }
+  if(report.rejection_reason){
+   const reason=document.createElement("div");reason.className="notice";
+   reason.textContent="سبب الرفض: "+report.rejection_reason;box.append(reason);
+  }
+  if(report.status==="rejected"||report.status==="draft"){
+   const edit=document.createElement("button");edit.className="btn";
+   edit.textContent="تعديل التقرير";
+   edit.onclick=()=>editReport(report.id);
+   box.append(edit);
+  }
+  const details=document.createElement("button");details.className="btn secondary";
+  details.textContent="عرض التفاصيل";
+  details.onclick=()=>showReportDetails(report.id,box);
+  box.append(details);
+  area.append(box);
+ }
+}
+
+async function showReportDetails(id,box){
+ const old=box.querySelector(".report-details");
+ if(old){old.remove();return}
+ const {data,error}=await db.from("inventory_report_items")
+  .select("*").eq("report_id",id).order("sort_order");
+ if(error)return alert(error.message);
+ const table=document.createElement("div");table.className="report-details";
+ (data||[]).forEach(line=>{
+  const row=document.createElement("div");row.className="report-card";
+  row.textContent=
+   line.category_name_snapshot+" | "+line.item_name_snapshot+
+   " | المستلم: "+line.quantity_received+
+   " | الجديد: "+line.quantity_new+
+   " | المسلم: "+line.quantity_disbursed+
+   " | المتبقي: "+line.quantity_remaining;
+  table.append(row);
+ });
+ box.append(table);
+}
+
+async function editReport(id){
+ const {data:report,error}=await db.from("inventory_reports")
+  .select("*").eq("id",id).eq("branch_id",currentBranch.id).single();
+ if(error)return alert(error.message);
+ if(!["rejected","draft"].includes(report.status))
+  return alert("لا يمكن تعديل هذا التقرير.");
+ const {data:lines,error:lineError}=await db.from("inventory_report_items")
+  .select("*").eq("report_id",id);
+ if(lineError)return alert(lineError.message);
+
+ editingReportId=id;
+ el("inventoryDate").value=report.inventory_date;
+ el("reportNotes").value=report.notes||"";
+ recipientUnlocked=true;disburserUnlocked=true;
+ renderCatalog(lines||[]);
+ showTab("inventory",document.querySelector(".nav-btn"));
+ message("submitMessage","أنت تعدّل تقريرًا سابقًا. بعد الإرسال سيعود للمراجعة.");
+}
+
+db.auth.onAuthStateChange((event)=>{
+ if(event==="SIGNED_OUT"){currentUser=null;currentBranch=null}
+});
 restoreSession();
 </script>
 </body>
