@@ -932,7 +932,6 @@ function collectLines(){
    quantity_received:received,
    quantity_new:fresh,
    quantity_disbursed:disbursed,
-   quantity_remaining:received+fresh-disbursed,
    custom_values:{},
    notes:row.querySelector('[data-field="notes"]').value.trim(),
    sort_order:item.sort_order||0
@@ -986,7 +985,7 @@ function buildReportHTML(date,lines,notes){
        <td>${line.quantity_received}</td>
        <td>${line.quantity_new}</td>
        <td>${line.quantity_disbursed}</td>
-       <td>${line.quantity_remaining}</td>
+       <td>${safeNumber(line.quantity_received)+safeNumber(line.quantity_new)-safeNumber(line.quantity_disbursed)}</td>
        <td>${escapeHTML(line.notes||"-")}</td>
       </tr>
      `).join("")}
@@ -1331,7 +1330,7 @@ async function showReportDetails(id,box){
    " | المستلم: "+line.quantity_received+
    " | الجديد: "+line.quantity_new+
    " | المسلم: "+line.quantity_disbursed+
-   " | المتبقي: "+line.quantity_remaining;
+   " | المتبقي: "+(safeNumber(line.quantity_received)+safeNumber(line.quantity_new)-safeNumber(line.quantity_disbursed));
 
   table.append(row);
  });
