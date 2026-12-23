@@ -616,6 +616,7 @@ function lockField(type){
  if(type==="recipient")recipientUnlocked=false;
  else disburserUnlocked=false;
  applyLocks();
+ message("submitMessage",type==="recipient"?"تم قفل المستلم.":"تم قفل المسلم.",true);
 }
 
 /* SETTINGS LOCK */
@@ -774,8 +775,7 @@ function renderSettings(){
   list.appendChild(row);
  });
 }
-
-async function addCategory(){
+ async function addCategory(){
  const name=el("newCategoryName").value.trim();
  if(!name)return alert("اكتب اسم الصفحة.");
 
@@ -924,7 +924,7 @@ function collectLines(){
   }
 
   result.push({
-   item_id:item.id,
+   item_id:null,
    catalog_item_id:item.id,
    category_name_snapshot:category?.name||"",
    item_name_snapshot:item.name,
@@ -1054,8 +1054,7 @@ async function createPDF(date,lines,notes){
   holder.remove();
  }
 }
-
-/* SUBMIT REPORT + UPLOAD PDF */
+ /* SUBMIT REPORT + UPLOAD PDF */
 
 async function submitReport(){
  const btn=el("submitBtn");
@@ -1063,8 +1062,8 @@ async function submitReport(){
  let newReportId=null;
 
  try{
-  if(!recipientUnlocked||!disburserUnlocked){
-   throw new Error("افتح قفل المستلم وقفل المسلم قبل إرسال التقرير.");
+  if(recipientUnlocked||disburserUnlocked){
+   throw new Error("اقفل المستلم والمسلم بعد الانتهاء من تعديل الكميات، ثم أرسل التقرير.");
   }
 
   const date=el("inventoryDate").value;
