@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,10 +7,8 @@
 <meta name="theme-color" content="#155eef">
 <title>SALMA | Branch System</title>
 <link rel="icon" href="Salma-logo.png">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
 <style>
 :root{
  --blue:#155eef;--dark:#123d82;--bg:#f3f6fb;
@@ -118,16 +117,11 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="brand">
   <img src="Salma-logo.png" alt="SALMA">
-  <div>
-   <h2>SALMA INVENTORY</h2>
-   <small>Branch Management System</small>
-  </div>
+  <div><h2>SALMA INVENTORY</h2><small>Branch Management System</small></div>
  </div>
  <button id="logoutBtn" class="btn danger hidden" onclick="logout()">تسجيل الخروج</button>
 </header>
@@ -146,7 +140,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </section>
 
 <main id="appSection" class="hidden">
-
 <nav class="navigation">
  <div class="nav-title">SALMA BRANCH</div>
  <button class="nav-btn active" onclick="showTab('inventory',this)">📦<span>الجرد اليومي</span></button>
@@ -167,49 +160,35 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <section id="inventoryTab" class="page">
  <div class="card">
   <h2>الجرد اليومي</h2>
-
-  <div class="notice">
-   افتح قفل المستلم والمسلم لتعديل الكميات. العدد المتبقي يُحسب تلقائيًا.
-  </div>
-
+  <div class="notice">افتح قفل المستلم والمسلم لتعديل الكميات. العدد المتبقي يُحسب تلقائيًا.</div>
   <div class="lock-row">
    <button class="btn secondary" onclick="unlockField('recipient')">🔓 فتح المستلم</button>
    <button class="btn secondary" onclick="lockField('recipient')">🔒 قفل المستلم</button>
    <button class="btn secondary" onclick="unlockField('disburser')">🔓 فتح المسلم</button>
    <button class="btn secondary" onclick="lockField('disburser')">🔒 قفل المسلم</button>
   </div>
-
   <label>تاريخ الجرد</label>
   <input type="date" id="inventoryDate">
-
   <label>ملاحظات عامة</label>
   <textarea id="reportNotes" rows="2"></textarea>
-
   <div id="catalogArea">جاري تحميل الصفحات...</div>
-
   <button class="btn green full" id="submitBtn" onclick="submitReport()">إنشاء PDF وإرسال التقرير للإدارة</button>
   <div id="submitMessage"></div>
  </div>
 </section>
 
 <section id="historyTab" class="page hidden">
- <div class="card">
-  <h2>سجل التقارير السابقة</h2>
-  <div id="historyArea">جاري تحميل التقارير...</div>
- </div>
+ <div class="card"><h2>سجل التقارير السابقة</h2><div id="historyArea">جاري تحميل التقارير...</div></div>
 </section>
 
 <section id="settingsTab" class="page hidden">
  <div class="card">
   <h2>إعدادات الفرع</h2>
-
   <div id="settingsLocked">
    <p>الإعدادات محمية برقم سري.</p>
    <button class="btn" onclick="unlockSettings()">فتح الإعدادات</button>
   </div>
-
   <div id="settingsContent" class="hidden">
-
    <div class="settings-section">
     <h3>إدارة الصفحات</h3>
     <label>اسم الصفحة الجديدة</label>
@@ -217,18 +196,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
     <button class="btn green" onclick="addCategory()">إضافة صفحة</button>
     <div id="settingsCategories"></div>
    </div>
-
    <div class="settings-section">
     <h3>إضافة صنف</h3>
-    <label>الصفحة</label>
-    <select id="newItemCategory"></select>
-    <label>اسم الصنف</label>
-    <input id="newItemName" placeholder="اسم الصنف">
-    <label>الوحدة</label>
-    <input id="newItemUnit" value="قطعة">
+    <label>الصفحة</label><select id="newItemCategory"></select>
+    <label>اسم الصنف</label><input id="newItemName" placeholder="اسم الصنف">
+    <label>الوحدة</label><input id="newItemUnit" value="قطعة">
     <button class="btn green" onclick="addItem()">إضافة الصنف</button>
    </div>
-
    <div class="settings-section">
     <h3>تغيير الأرقام السرية</h3>
     <label>نوع الرقم السري</label>
@@ -237,19 +211,15 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
      <option value="disburser">المسلم</option>
      <option value="settings">الإعدادات</option>
     </select>
-    <label>الرقم الحالي</label>
-    <input id="oldPin" type="password" inputmode="numeric">
-    <label>الرقم الجديد</label>
-    <input id="newPin" type="password" inputmode="numeric">
+    <label>الرقم الحالي</label><input id="oldPin" type="password" inputmode="numeric">
+    <label>الرقم الجديد</label><input id="newPin" type="password" inputmode="numeric">
     <button class="btn" onclick="changePin()">تغيير الرقم السري</button>
     <div id="pinMessage"></div>
    </div>
-
    <button class="btn danger" onclick="lockSettings()">قفل الإعدادات</button>
   </div>
  </div>
 </section>
-
 </main>
 
 <footer>SALMA COFFEE BREAK © 2026</footer>
@@ -258,7 +228,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 const SUPABASE_URL="https://kpyjlylspdvqsrupdenw.supabase.co";
 const SUPABASE_KEY="sb_publishable_xYZHKgLikccmMv82ZR1uCA_59-7Lyv8";
 const BUCKET="salma-reports";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,currentBranch=null;
@@ -276,12 +245,10 @@ function message(id,text,good=false){
  el(id).textContent=text;
  el(id).className=good?"notice success":"notice";
 }
-
 function safeNumber(v){
  const n=Number(v);
  return Number.isFinite(n)?n:0;
 }
-
 async function functionError(error){
  if(error?.context){
   try{
@@ -293,325 +260,174 @@ async function functionError(error){
 }
 
 /* LOGIN */
-
 async function login(){
  const username=el("username").value.trim().toLowerCase();
  const password=el("password").value;
  const btn=el("loginBtn");
-
  el("loginError").textContent="";
-
  if(!username||!password){
   el("loginError").textContent="أدخل اسم المستخدم وكلمة المرور.";
   return;
  }
-
- btn.disabled=true;
- btn.textContent="جاري الدخول...";
-
+ btn.disabled=true;btn.textContent="جاري الدخول...";
  try{
-  const {data,error}=await db.functions.invoke("branch-login",{
-   body:{username,password}
-  });
-
+  const {data,error}=await db.functions.invoke("branch-login",{body:{username,password}});
   if(error)throw await functionError(error);
   if(!data?.session)throw new Error(data?.message||"بيانات الدخول غير صحيحة.");
-
   const {error:setError}=await db.auth.setSession({
    access_token:data.session.access_token,
    refresh_token:data.session.refresh_token
   });
-
   if(setError)throw setError;
-
   await loadUserData(data.branch);
-
  }catch(e){
-  console.error(e);
-  el("loginError").textContent=e.message;
+  console.error(e);el("loginError").textContent=e.message;
  }finally{
-  btn.disabled=false;
-  btn.textContent="تسجيل الدخول";
+  btn.disabled=false;btn.textContent="تسجيل الدخول";
  }
 }
-
 async function restoreSession(){
  const {data}=await db.auth.getSession();
  if(!data.session)return;
-
- try{
-  await loadUserData(null);
- }catch(e){
-  console.error(e);
-  await logout();
- }
+ try{await loadUserData(null);}
+ catch(e){console.error(e);await logout();}
 }
-
 async function loadUserData(branchFromLogin){
  const {data:auth,error}=await db.auth.getUser();
-
  if(error||!auth.user)throw new Error("تعذر التحقق من الحساب.");
-
  currentUser=auth.user;
-
- const {data:profile,error:pe}=await db.from("profiles")
-  .select("*").eq("id",currentUser.id).single();
-
+ const {data:profile,error:pe}=await db.from("profiles").select("*").eq("id",currentUser.id).single();
  if(pe)throw pe;
-
- if(profile.role!=="branch"||!profile.is_active||!profile.branch_id){
+ if(profile.role!=="branch"||!profile.is_active||!profile.branch_id)
   throw new Error("الحساب ليس حساب فرع نشط.");
- }
-
- const {data:branch,error:be}=await db.from("branches")
-  .select("*").eq("id",profile.branch_id).single();
-
+ const {data:branch,error:be}=await db.from("branches").select("*").eq("id",profile.branch_id).single();
  if(be&&!branchFromLogin)throw be;
-
  currentBranch=branch||branchFromLogin;
-
  if(!currentBranch)throw new Error("لم يتم العثور على بيانات الفرع.");
-
- if(currentBranch.is_active===false||currentBranch.active===false){
+ if(currentBranch.is_active===false||currentBranch.active===false)
   throw new Error("هذا الفرع غير نشط.");
- }
-
  el("branchName").textContent=currentBranch.branch_name||currentBranch.name||"-";
  el("managerName").textContent=currentBranch.manager_name||"-";
  el("managerPhone").textContent=currentBranch.manager_phone||"-";
-
  el("loginSection").classList.add("hidden");
  el("appSection").classList.remove("hidden");
  el("logoutBtn").classList.remove("hidden");
-
  await loadCatalog();
  await loadHistory();
 }
-
-async function logout(){
- await db.auth.signOut();
- location.reload();
-}
+async function logout(){await db.auth.signOut();location.reload();}
 
 /* NAVIGATION */
-
 function showTab(tab,button){
- ["inventory","history","settings"].forEach(x=>{
-  el(x+"Tab").classList.add("hidden");
- });
-
+ ["inventory","history","settings"].forEach(x=>el(x+"Tab").classList.add("hidden"));
  el(tab+"Tab").classList.remove("hidden");
-
  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
-
  if(button)button.classList.add("active");
-
  if(tab==="history")loadHistory();
  if(tab==="settings")renderSettings();
 }
 
 /* CATALOG */
-
 async function loadCatalog(){
  const area=el("catalogArea");
  area.textContent="جاري تحميل الأصناف...";
-
  const [c,i]=await Promise.all([
-  db.from("branch_catalog_categories").select("*")
-   .eq("branch_id",currentBranch.id)
-   .eq("is_active",true)
-   .order("sort_order"),
-
-  db.from("branch_catalog_items").select("*")
-   .eq("branch_id",currentBranch.id)
-   .eq("is_active",true)
-   .order("sort_order")
+  db.from("branch_catalog_categories").select("*").eq("branch_id",currentBranch.id).eq("is_active",true).order("sort_order"),
+  db.from("branch_catalog_items").select("*").eq("branch_id",currentBranch.id).eq("is_active",true).order("sort_order")
  ]);
-
  if(c.error)throw c.error;
  if(i.error)throw i.error;
-
- categories=c.data||[];
- items=i.data||[];
-
+ categories=c.data||[];items=i.data||[];
  renderCatalog();
 }
-
 function renderCatalog(savedLines=[]){
- const area=el("catalogArea");
- area.innerHTML="";
-
+ const area=el("catalogArea");area.innerHTML="";
  const savedMap={};
- savedLines.forEach(x=>{
-  savedMap[x.catalog_item_id||x.item_id]=x;
- });
-
- if(!categories.length){
-  area.textContent="لا توجد صفحات. أضف صفحة من الإعدادات.";
-  return;
- }
-
- const tabs=document.createElement("div");
- tabs.className="page-tabs";
-
+ savedLines.forEach(x=>{savedMap[x.catalog_item_id||x.item_id]=x;});
+ if(!categories.length){area.textContent="لا توجد صفحات. أضف صفحة من الإعدادات.";return;}
+ const tabs=document.createElement("div");tabs.className="page-tabs";
  const content=document.createElement("div");
-
  categories.forEach((cat,index)=>{
   const tab=document.createElement("button");
   tab.className="page-tab"+(index===0?" active":"");
   tab.textContent=cat.name;
-
   tab.onclick=()=>{
    tabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
    tab.classList.add("active");
-
    content.querySelectorAll(".category-page").forEach(p=>p.classList.add("hidden"));
    content.children[index].classList.remove("hidden");
   };
-
   tabs.appendChild(tab);
-
   const page=document.createElement("div");
   page.className="category-page"+(index?" hidden":"");
-
-  const box=document.createElement("div");
-  box.className="inventory-box";
-
-  const title=document.createElement("div");
-  title.className="inventory-title";
-  title.textContent=cat.name;
+  const box=document.createElement("div");box.className="inventory-box";
+  const title=document.createElement("div");title.className="inventory-title";title.textContent=cat.name;
   box.appendChild(title);
-
   const group=items.filter(x=>x.category_id===cat.id);
-
   if(!group.length){
-   const empty=document.createElement("div");
-   empty.className="inventory-row";
-   empty.textContent="لا توجد أصناف في هذه الصفحة.";
-   box.appendChild(empty);
+   const empty=document.createElement("div");empty.className="inventory-row";
+   empty.textContent="لا توجد أصناف في هذه الصفحة.";box.appendChild(empty);
   }
-
   group.forEach(item=>{
    const saved=savedMap[item.id]||{};
-
-   const row=document.createElement("div");
-   row.className="inventory-row";
-   row.dataset.itemId=item.id;
-
-   const name=document.createElement("div");
-   name.className="item-name";
-   name.textContent=item.name;
-
-   const unit=document.createElement("div");
-   unit.className="item-unit";
-   unit.textContent="الوحدة: "+(item.unit||"قطعة");
-
-   const grid=document.createElement("div");
-   grid.className="fields-grid";
-
+   const row=document.createElement("div");row.className="inventory-row";row.dataset.itemId=item.id;
+   const name=document.createElement("div");name.className="item-name";name.textContent=item.name;
+   const unit=document.createElement("div");unit.className="item-unit";unit.textContent="الوحدة: "+(item.unit||"قطعة");
+   const grid=document.createElement("div");grid.className="fields-grid";
    grid.append(
     makeInput("المستلم","received",saved.quantity_received),
     makeInput("الجديد","new",saved.quantity_new),
     makeInput("المسلم","disbursed",saved.quantity_disbursed),
     makeInput("ملاحظات","notes",saved.notes||"","text")
    );
-
-   const remaining=document.createElement("div");
-   remaining.className="remaining";
-   remaining.dataset.remaining="1";
-
+   const remaining=document.createElement("div");remaining.className="remaining";remaining.dataset.remaining="1";
    row.append(name,unit,grid,remaining);
-
-   row.querySelectorAll("input").forEach(input=>{
-    input.addEventListener("input",()=>updateRemaining(row));
-   });
-
-   updateRemaining(row);
-   box.appendChild(row);
+   row.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>updateRemaining(row)));
+   updateRemaining(row);box.appendChild(row);
   });
-
-  page.appendChild(box);
-  content.appendChild(page);
+  page.appendChild(box);content.appendChild(page);
  });
-
- area.append(tabs,content);
- applyLocks();
+ area.append(tabs,content);applyLocks();
 }
-
 function makeInput(labelText,key,value,type="number"){
  const wrap=document.createElement("div");
-
- const label=document.createElement("label");
- label.textContent=labelText;
-
+ const label=document.createElement("label");label.textContent=labelText;
  const input=document.createElement("input");
- input.type=type;
- input.dataset.field=key;
- input.value=value??"";
-
- if(type==="number"){
-  input.min="0";
-  input.step="any";
-  input.inputMode="decimal";
- }
-
- wrap.append(label,input);
- return wrap;
+ input.type=type;input.dataset.field=key;input.value=value??"";
+ if(type==="number"){input.min="0";input.step="any";input.inputMode="decimal";}
+ wrap.append(label,input);return wrap;
 }
-
 function applyLocks(){
  document.querySelectorAll('[data-field="received"]').forEach(input=>{
-  input.disabled=!recipientUnlocked;
-  input.classList.toggle("locked",!recipientUnlocked);
+  input.disabled=!recipientUnlocked;input.classList.toggle("locked",!recipientUnlocked);
  });
-
  document.querySelectorAll('[data-field="disbursed"]').forEach(input=>{
-  input.disabled=!disburserUnlocked;
-  input.classList.toggle("locked",!disburserUnlocked);
+  input.disabled=!disburserUnlocked;input.classList.toggle("locked",!disburserUnlocked);
  });
 }
-
 function calculateRow(row){
  const received=safeNumber(row.querySelector('[data-field="received"]').value);
  const fresh=safeNumber(row.querySelector('[data-field="new"]').value);
  const disbursed=safeNumber(row.querySelector('[data-field="disbursed"]').value);
-
  return received+fresh-disbursed;
 }
-
 function updateRemaining(row){
- row.querySelector("[data-remaining]").textContent=
-  "العدد المتبقي: "+calculateRow(row);
+ row.querySelector("[data-remaining]").textContent="العدد المتبقي: "+calculateRow(row);
 }
 
 /* LOCKS */
-
 async function unlockField(type){
- const pin=prompt("أدخل الرقم السري لفتح "+(
-  type==="recipient"?"المستلم":"المسلم"
- ));
-
+ const pin=prompt("أدخل الرقم السري لفتح "+(type==="recipient"?"المستلم":"المسلم"));
  if(pin===null)return;
-
  try{
-  const {data,error}=await db.functions.invoke("branch-locks",{
-   body:{action:"verify",type,pin}
-  });
-
+  const {data,error}=await db.functions.invoke("branch-locks",{body:{action:"verify",type,pin}});
   if(error)throw await functionError(error);
   if(!data?.valid)throw new Error(data?.error||"الرقم السري غير صحيح.");
-
   if(type==="recipient")recipientUnlocked=true;
   else disburserUnlocked=true;
-
-  applyLocks();
-  message("submitMessage","تم فتح القفل.",true);
-
- }catch(e){
-  alert(e.message||"تعذر التحقق من الرقم السري.");
- }
+  applyLocks();message("submitMessage","تم فتح القفل.",true);
+ }catch(e){alert(e.message||"تعذر التحقق من الرقم السري.");}
 }
-
 function lockField(type){
  if(type==="recipient")recipientUnlocked=false;
  else disburserUnlocked=false;
@@ -620,31 +436,19 @@ function lockField(type){
 }
 
 /* SETTINGS LOCK */
-
 async function unlockSettings(){
  const pin=prompt("أدخل الرقم السري للإعدادات");
  if(pin===null)return;
-
  try{
-  const {data,error}=await db.functions.invoke("branch-locks",{
-   body:{action:"verify",type:"settings",pin}
-  });
-
+  const {data,error}=await db.functions.invoke("branch-locks",{body:{action:"verify",type:"settings",pin}});
   if(error)throw await functionError(error);
   if(!data?.valid)throw new Error(data?.error||"الرقم السري غير صحيح.");
-
   settingsUnlocked=true;
-
   el("settingsLocked").classList.add("hidden");
   el("settingsContent").classList.remove("hidden");
-
   renderSettings();
-
- }catch(e){
-  alert(e.message||"تعذر فتح الإعدادات.");
- }
+ }catch(e){alert(e.message||"تعذر فتح الإعدادات.");}
 }
-
 function lockSettings(){
  settingsUnlocked=false;
  el("settingsContent").classList.add("hidden");
@@ -652,457 +456,310 @@ function lockSettings(){
 }
 
 /* CHANGE PIN */
-
 async function changePin(){
  const type=el("pinType").value;
  const oldPin=el("oldPin").value.trim();
  const newPin=el("newPin").value.trim();
-
  if(!oldPin||!newPin)return message("pinMessage","أدخل الرقم الحالي والجديد.");
-
- if(!/^\d{3,12}$/.test(newPin)){
+ if(!/^\d{3,12}$/.test(newPin))
   return message("pinMessage","الرقم الجديد يجب أن يكون من 3 إلى 12 رقمًا.");
- }
-
  try{
   const {data,error}=await db.functions.invoke("branch-locks",{
    body:{action:"change",type,old_pin:oldPin,new_pin:newPin}
   });
-
   if(error)throw await functionError(error);
   if(!data?.success)throw new Error(data?.error||data?.message||"لم يتم تغيير الرقم.");
-
-  el("oldPin").value="";
-  el("newPin").value="";
-
+  el("oldPin").value="";el("newPin").value="";
   message("pinMessage","تم تغيير الرقم السري بنجاح.",true);
-
- }catch(e){
-  message("pinMessage",e.message||"تعذر تغيير الرقم السري.");
- }
+ }catch(e){message("pinMessage",e.message||"تعذر تغيير الرقم السري.");}
 }
 
 /* SETTINGS CATALOG */
-
 function renderSettings(){
  if(!settingsUnlocked)return;
-
- const list=el("settingsCategories");
- list.innerHTML="";
-
- const select=el("newItemCategory");
- select.innerHTML="";
-
+ const list=el("settingsCategories");list.innerHTML="";
+ const select=el("newItemCategory");select.innerHTML="";
  categories.forEach((cat,index)=>{
   const option=document.createElement("option");
-  option.value=cat.id;
-  option.textContent=cat.name;
-  select.appendChild(option);
-
-  const row=document.createElement("div");
-  row.className="report-card";
-
-  const title=document.createElement("strong");
-  title.textContent=cat.name;
-
-  const actions=document.createElement("div");
-  actions.className="row-actions";
-
+  option.value=cat.id;option.textContent=cat.name;select.appendChild(option);
+  const row=document.createElement("div");row.className="report-card";
+  const title=document.createElement("strong");title.textContent=cat.name;
+  const actions=document.createElement("div");actions.className="row-actions";
   const rename=document.createElement("button");
-  rename.className="btn secondary";
-  rename.textContent="تغيير الاسم";
+  rename.className="btn secondary";rename.textContent="تغيير الاسم";
   rename.onclick=()=>renameCategory(cat);
-
   const del=document.createElement("button");
-  del.className="btn danger";
-  del.textContent="حذف الصفحة";
+  del.className="btn danger";del.textContent="حذف الصفحة";
   del.onclick=()=>deleteCategory(cat);
-
   const up=document.createElement("button");
-  up.className="btn secondary";
-  up.textContent="↑";
-  up.disabled=index===0;
+  up.className="btn secondary";up.textContent="↑";up.disabled=index===0;
   up.onclick=()=>moveCategory(cat,-1);
-
   const down=document.createElement("button");
-  down.className="btn secondary";
-  down.textContent="↓";
-  down.disabled=index===categories.length-1;
-  down.onclick=()=>moveCategory(cat,1);
-
-  actions.append(up,down,rename,del);
-  row.append(title,actions);
-
+  down.className="btn secondary";down.textContent="↓";
+  down.disabled=index===categories.length-1;down.onclick=()=>moveCategory(cat,1);
+  actions.append(up,down,rename,del);row.append(title,actions);
   const categoryItems=items.filter(x=>x.category_id===cat.id);
-
   categoryItems.forEach((item,itemIndex)=>{
-   const itemRow=document.createElement("div");
-   itemRow.className="report-card";
-
+   const itemRow=document.createElement("div");itemRow.className="report-card";
    const itemTitle=document.createElement("strong");
    itemTitle.textContent=item.name+" — "+(item.unit||"قطعة");
-
-   const itemActions=document.createElement("div");
-   itemActions.className="row-actions";
-
+   const itemActions=document.createElement("div");itemActions.className="row-actions";
    const edit=document.createElement("button");
-   edit.className="btn secondary";
-   edit.textContent="تعديل";
-   edit.onclick=()=>renameItem(item);
-
+   edit.className="btn secondary";edit.textContent="تعديل";edit.onclick=()=>renameItem(item);
    const remove=document.createElement("button");
-   remove.className="btn danger";
-   remove.textContent="حذف";
-   remove.onclick=()=>deleteItem(item);
-
+   remove.className="btn danger";remove.textContent="حذف";remove.onclick=()=>deleteItem(item);
    const itemUp=document.createElement("button");
-   itemUp.className="btn secondary";
-   itemUp.textContent="↑";
-   itemUp.disabled=itemIndex===0;
-   itemUp.onclick=()=>moveItem(item,-1);
-
+   itemUp.className="btn secondary";itemUp.textContent="↑";
+   itemUp.disabled=itemIndex===0;itemUp.onclick=()=>moveItem(item,-1);
    const itemDown=document.createElement("button");
-   itemDown.className="btn secondary";
-   itemDown.textContent="↓";
+   itemDown.className="btn secondary";itemDown.textContent="↓";
    itemDown.disabled=itemIndex===categoryItems.length-1;
    itemDown.onclick=()=>moveItem(item,1);
-
    itemActions.append(itemUp,itemDown,edit,remove);
-   itemRow.append(itemTitle,itemActions);
-   row.appendChild(itemRow);
+   itemRow.append(itemTitle,itemActions);row.appendChild(itemRow);
   });
-
   list.appendChild(row);
  });
 }
- async function addCategory(){
+
+async function addCategory(){
  const name=el("newCategoryName").value.trim();
  if(!name)return alert("اكتب اسم الصفحة.");
-
  const {error}=await db.from("branch_catalog_categories").insert({
-  branch_id:currentBranch.id,name,
-  sort_order:categories.length,is_active:true
+  branch_id:currentBranch.id,name,sort_order:categories.length,is_active:true
  });
-
  if(error)return alert(error.message);
-
  el("newCategoryName").value="";
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function renameCategory(cat){
  const name=prompt("اكتب الاسم الجديد:",cat.name);
  if(!name||!name.trim())return;
-
  const {error}=await db.from("branch_catalog_categories")
-  .update({name:name.trim(),updated_at:new Date().toISOString()})
-  .eq("id",cat.id);
-
+  .update({name:name.trim(),updated_at:new Date().toISOString()}).eq("id",cat.id);
  if(error)return alert(error.message);
-
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function deleteCategory(cat){
  if(!confirm("حذف الصفحة من الجرد الجديد؟ التقارير القديمة ستظل محفوظة."))return;
-
  const {error}=await db.from("branch_catalog_categories")
   .update({is_active:false}).eq("id",cat.id);
-
  if(error)return alert(error.message);
-
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function moveCategory(cat,direction){
  const index=categories.findIndex(x=>x.id===cat.id);
- const other=categories[index+direction];
- if(!other)return;
-
+ const other=categories[index+direction];if(!other)return;
  const first=await db.from("branch_catalog_categories")
   .update({sort_order:other.sort_order}).eq("id",cat.id);
-
  const second=await db.from("branch_catalog_categories")
   .update({sort_order:cat.sort_order}).eq("id",other.id);
-
  if(first.error||second.error)return alert(first.error?.message||second.error?.message);
-
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function addItem(){
  const category_id=el("newItemCategory").value;
  const name=el("newItemName").value.trim();
  const unit=el("newItemUnit").value.trim()||"قطعة";
-
  if(!category_id||!name)return alert("أكمل بيانات الصنف.");
-
  const group=items.filter(x=>x.category_id===category_id);
-
  const {error}=await db.from("branch_catalog_items").insert({
   branch_id:currentBranch.id,category_id,name,unit,
   sort_order:group.length,is_active:true
  });
-
  if(error)return alert(error.message);
-
  el("newItemName").value="";
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function renameItem(item){
  const name=prompt("اسم الصنف الجديد:",item.name);
  if(!name||!name.trim())return;
-
  const unit=prompt("الوحدة:",item.unit||"قطعة");
  if(unit===null)return;
-
  const {error}=await db.from("branch_catalog_items")
-  .update({
-   name:name.trim(),unit:unit.trim()||"قطعة",
-   updated_at:new Date().toISOString()
-  }).eq("id",item.id);
-
+  .update({name:name.trim(),unit:unit.trim()||"قطعة",updated_at:new Date().toISOString()})
+  .eq("id",item.id);
  if(error)return alert(error.message);
-
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function deleteItem(item){
  if(!confirm("حذف الصنف من الجرد الجديد؟ التقارير القديمة ستظل محفوظة."))return;
-
  const {error}=await db.from("branch_catalog_items")
   .update({is_active:false}).eq("id",item.id);
-
  if(error)return alert(error.message);
-
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
-
 async function moveItem(item,direction){
  const group=items.filter(x=>x.category_id===item.category_id);
  const index=group.findIndex(x=>x.id===item.id);
- const other=group[index+direction];
- if(!other)return;
-
+ const other=group[index+direction];if(!other)return;
  const first=await db.from("branch_catalog_items")
   .update({sort_order:other.sort_order}).eq("id",item.id);
-
  const second=await db.from("branch_catalog_items")
   .update({sort_order:item.sort_order}).eq("id",other.id);
-
  if(first.error||second.error)return alert(first.error?.message||second.error?.message);
-
- await loadCatalog();
- renderSettings();
+ await loadCatalog();renderSettings();
 }
 
 /* COLLECT REPORT */
-
 function collectLines(){
  const result=[];
-
  document.querySelectorAll(".inventory-row[data-item-id]").forEach(row=>{
   const item=items.find(x=>x.id===row.dataset.itemId);
   if(!item)return;
-
   const category=categories.find(x=>x.id===item.category_id);
-
   const received=safeNumber(row.querySelector('[data-field="received"]').value);
   const fresh=safeNumber(row.querySelector('[data-field="new"]').value);
   const disbursed=safeNumber(row.querySelector('[data-field="disbursed"]').value);
-
-  if(received<0||fresh<0||disbursed<0){
+  if(received<0||fresh<0||disbursed<0)
    throw new Error("الكميات لا يمكن أن تكون بالسالب.");
-  }
-
   result.push({
-   item_id:null,
-   catalog_item_id:item.id,
+   item_id:null,catalog_item_id:item.id,
    category_name_snapshot:category?.name||"",
-   item_name_snapshot:item.name,
-   unit_snapshot:item.unit||"قطعة",
-   quantity_received:received,
-   quantity_new:fresh,
-   quantity_disbursed:disbursed,
+   item_name_snapshot:item.name,unit_snapshot:item.unit||"قطعة",
+   quantity_received:received,quantity_new:fresh,quantity_disbursed:disbursed,
    custom_values:{},
    notes:row.querySelector('[data-field="notes"]').value.trim(),
    sort_order:item.sort_order||0
   });
  });
-
  if(!result.length)throw new Error("لا توجد أصناف في التقرير.");
-
  return result;
 }
 
-/* PDF GENERATION */
-
+/* PDF GENERATION - EXPLICIT A4 PAGES */
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
 function buildReportHTML(date,lines,notes){
- const groups={};
-
+ const orderedGroups=[];
+ categories.forEach(category=>{
+  const group=lines.filter(line=>line.category_name_snapshot===category.name);
+  if(group.length)orderedGroups.push([category.name,group]);
+ });
+ const knownNames=new Set(categories.map(category=>category.name));
+ const extraGroups={};
  lines.forEach(line=>{
-  const category=line.category_name_snapshot||"بدون تصنيف";
-  if(!groups[category])groups[category]=[];
-  groups[category].push(line);
+  const name=line.category_name_snapshot||"بدون تصنيف";
+  if(!knownNames.has(name)){
+   if(!extraGroups[name])extraGroups[name]=[];
+   extraGroups[name].push(line);
+  }
  });
-
- let tables="";
-
- Object.entries(groups).forEach(([category,group])=>{
-  tables+=`
-   <h3>${escapeHTML(category)}</h3>
-   <table>
-    <thead>
-     <tr>
-      <th>الصنف</th>
-      <th>الوحدة</th>
-      <th>المستلم</th>
-      <th>الجديد</th>
-      <th>المسلم</th>
-      <th>المتبقي</th>
-      <th>ملاحظات</th>
-     </tr>
-    </thead>
-    <tbody>
-     ${group.map(line=>`
-      <tr>
-       <td>${escapeHTML(line.item_name_snapshot)}</td>
-       <td>${escapeHTML(line.unit_snapshot)}</td>
-       <td>${line.quantity_received}</td>
-       <td>${line.quantity_new}</td>
-       <td>${line.quantity_disbursed}</td>
-       <td>${safeNumber(line.quantity_received)+safeNumber(line.quantity_new)-safeNumber(line.quantity_disbursed)}</td>
-       <td>${escapeHTML(line.notes||"-")}</td>
-      </tr>
-     `).join("")}
-    </tbody>
-   </table>
-  `;
+ Object.entries(extraGroups).forEach(entry=>orderedGroups.push(entry));
+ const rowsPerPage=12,pages=[];
+ orderedGroups.forEach(([category,group])=>{
+  const totalParts=Math.ceil(group.length/rowsPerPage);
+  for(let i=0;i<group.length;i+=rowsPerPage){
+   pages.push({category,lines:group.slice(i,i+rowsPerPage),part:Math.floor(i/rowsPerPage)+1,totalParts});
+  }
  });
-
- return `
- <div id="pdfDocument" dir="rtl" style="
-  width:100%;background:#fff;color:#182230;
-  padding:25px;font-family:Arial,sans-serif;
- ">
-  <h1 style="text-align:center;color:#123d82">SALMA COFFEE BREAK</h1>
-  <h2 style="text-align:center">تقرير الجرد اليومي</h2>
-  <hr>
-  <p><b>الفرع:</b> ${escapeHTML(currentBranch.branch_name||currentBranch.name||"-")}</p>
-  <p><b>المدير:</b> ${escapeHTML(currentBranch.manager_name||"-")}</p>
-  <p><b>رقم الهاتف:</b> ${escapeHTML(currentBranch.manager_phone||"-")}</p>
-  <p><b>تاريخ الجرد:</b> ${escapeHTML(date)}</p>
-  <hr>
-  ${tables}
-  <h3>الملاحظات العامة</h3>
-  <p>${escapeHTML(notes||"لا توجد ملاحظات")}</p>
-  <hr>
-  <p style="text-align:center;font-size:12px;color:#667085">
-   تم إنشاء هذا التقرير إلكترونيًا من نظام SALMA.
-  </p>
- </div>`;
+ if(!pages.length)throw new Error("لا توجد أصناف لإنشاء ملف PDF.");
+ const branchName=escapeHTML(currentBranch.branch_name||currentBranch.name||"-");
+ const managerName=escapeHTML(currentBranch.manager_name||"-");
+ const managerPhone=escapeHTML(currentBranch.manager_phone||"-");
+ const totalPages=pages.length+(notes&&notes.trim()?1:0);
+ function tableHTML(group){
+  return `<table class="pdf-table"><thead><tr>
+   <th>الصنف</th><th>الوحدة</th><th>المستلم</th><th>الجديد</th><th>المسلم</th><th>المتبقي</th><th>ملاحظات</th>
+  </tr></thead><tbody>${group.map(line=>`
+   <tr><td>${escapeHTML(line.item_name_snapshot)}</td><td>${escapeHTML(line.unit_snapshot)}</td>
+   <td>${safeNumber(line.quantity_received)}</td><td>${safeNumber(line.quantity_new)}</td>
+   <td>${safeNumber(line.quantity_disbursed)}</td>
+   <td>${safeNumber(line.quantity_received)+safeNumber(line.quantity_new)-safeNumber(line.quantity_disbursed)}</td>
+   <td>${escapeHTML(line.notes||"-")}</td></tr>`).join("")}</tbody></table>`;
+ }
+ const pageHTML=pages.map((page,index)=>`
+  <section class="pdf-page"><div class="pdf-header">
+   <h1>SALMA COFFEE BREAK</h1><h2>تقرير الجرد اليومي</h2>
+   <div class="pdf-info"><div><b>الفرع:</b> ${branchName}</div><div><b>المدير:</b> ${managerName}</div>
+    <div><b>رقم الهاتف:</b> ${managerPhone}</div><div><b>تاريخ الجرد:</b> ${escapeHTML(date)}</div></div>
+  </div>
+  <div class="pdf-category-title">${escapeHTML(page.category)} ${page.totalParts>1?` — الجزء ${page.part} من ${page.totalParts}`:""}</div>
+  ${tableHTML(page.lines)}
+  <div class="pdf-footer">SALMA INVENTORY — صفحة ${index+1} من ${totalPages}</div></section>`).join("");
+ const notesHTML=notes&&notes.trim()?`
+  <section class="pdf-page"><div class="pdf-header"><h1>SALMA COFFEE BREAK</h1><h2>الملاحظات العامة</h2>
+   <div class="pdf-info"><div><b>الفرع:</b> ${branchName}</div><div><b>المدير:</b> ${managerName}</div>
+   <div><b>تاريخ الجرد:</b> ${escapeHTML(date)}</div></div></div>
+   <div class="pdf-notes">${escapeHTML(notes).replace(/\n/g,"<br>")}</div>
+   <div class="pdf-footer">SALMA INVENTORY — صفحة ${totalPages} من ${totalPages}</div></section>`:"";
+ return `<div id="pdfDocument" dir="rtl"><style>
+ #pdfDocument{width:1122px;background:#fff;color:#182230;direction:rtl;font-family:Arial,sans-serif}
+ #pdfDocument *{box-sizing:border-box}
+ .pdf-page{width:1122px;height:793px;padding:28px 34px;position:relative;overflow:hidden;background:#fff;color:#182230;page-break-after:always;break-after:page}
+ .pdf-page:last-child{page-break-after:auto;break-after:auto}
+ .pdf-header{text-align:center;margin-bottom:17px}
+ .pdf-header h1{color:#123d82;font-size:25px;margin:0 0 6px}
+ .pdf-header h2{color:#344054;font-size:19px;margin:0 0 13px}
+ .pdf-info{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;text-align:right;background:#f3f6fb;border:1px solid #e4eaf2;border-radius:8px;padding:10px 14px;font-size:13px}
+ .pdf-category-title{color:#123d82;font-size:17px;font-weight:bold;background:#edf4ff;border-right:5px solid #155eef;padding:9px 12px;margin:11px 0 9px}
+ .pdf-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+ .pdf-table th{background:#123d82;color:#fff;font-weight:bold;padding:9px 5px;border:1px solid #d0d5dd}
+ .pdf-table td{padding:8px 5px;border:1px solid #d0d5dd;text-align:center;vertical-align:middle;overflow-wrap:anywhere;color:#182230}
+ .pdf-table tbody tr:nth-child(even){background:#f5f7fb}
+ .pdf-table th:nth-child(1){width:22%}.pdf-table th:nth-child(2){width:9%}
+ .pdf-table th:nth-child(3),.pdf-table th:nth-child(4),.pdf-table th:nth-child(5),.pdf-table th:nth-child(6){width:10%}
+ .pdf-table th:nth-child(7){width:19%}
+ .pdf-footer{position:absolute;bottom:13px;left:34px;right:34px;border-top:1px solid #e4eaf2;padding-top:7px;text-align:center;color:#667085;font-size:10px}
+ .pdf-notes{border:1px solid #e4eaf2;border-radius:10px;padding:20px;font-size:15px;line-height:2;white-space:normal;overflow-wrap:anywhere}
+ </style>${pageHTML}${notesHTML}</div>`;
 }
-
 async function createPDF(date,lines,notes){
  const holder=document.createElement("div");
- holder.style.position="fixed";
- holder.style.left="-10000px";
- holder.style.top="0";
- holder.style.width="1100px";
- holder.innerHTML=buildReportHTML(date,lines,notes);
-
- document.body.appendChild(holder);
-
+ holder.style.position="absolute";holder.style.left="-12000px";holder.style.top="0";
+ holder.style.width="1122px";holder.style.background="#ffffff";
+ holder.innerHTML=buildReportHTML(date,lines,notes);document.body.appendChild(holder);
  try{
   const target=holder.querySelector("#pdfDocument");
-
+  if(!target)throw new Error("تعذر تجهيز محتوى التقرير.");
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const options={
-   margin:8,
-   filename:"SALMA-Report.pdf",
-   image:{type:"jpeg",quality:0.98},
-   html2canvas:{
-    scale:2,
-    useCORS:true,
-    backgroundColor:"#ffffff",
-    logging:false
-   },
-   jsPDF:{
-    unit:"mm",
-    format:"a4",
-    orientation:"landscape"
-   },
-   pagebreak:{mode:["css","legacy"]}
+   margin:0,image:{type:"jpeg",quality:0.96},
+   html2canvas:{scale:1.5,useCORS:true,backgroundColor:"#ffffff",logging:false,width:1122,windowWidth:1122,scrollX:0,scrollY:0},
+   jsPDF:{unit:"mm",format:"a4",orientation:"landscape",compress:true},
+   pagebreak:{mode:["css","legacy"],avoid:["tr","thead",".pdf-header",".pdf-category-title"]}
   };
-
-  return await html2pdf().set(options).from(target).outputPdf("blob");
-
- }finally{
-  holder.remove();
- }
+  const blob=await html2pdf().set(options).from(target).outputPdf("blob");
+  if(!blob||blob.size===0)throw new Error("ملف PDF الناتج فارغ.");
+  return blob;
+ }finally{holder.remove();}
 }
- /* SUBMIT REPORT + UPLOAD PDF */
 
+/* SUBMIT REPORT + UPLOAD PDF */
 async function submitReport(){
  const btn=el("submitBtn");
  let uploadedPath=null;
- let newReportId=null;
+ let reportSaved=false;
 
  try{
-  if(recipientUnlocked||disburserUnlocked){
+  if(recipientUnlocked||disburserUnlocked)
    throw new Error("اقفل المستلم والمسلم بعد الانتهاء من تعديل الكميات، ثم أرسل التقرير.");
-  }
 
   const date=el("inventoryDate").value;
-
   if(!date)throw new Error("اختر تاريخ الجرد.");
   if(date>today)throw new Error("لا يمكن اختيار تاريخ مستقبلي.");
-
-  if(typeof html2pdf==="undefined"){
+  if(typeof html2pdf==="undefined")
    throw new Error("تعذر تحميل مكتبة إنشاء PDF. حدّث الصفحة وحاول مرة أخرى.");
-  }
 
   const lines=collectLines();
   const notes=el("reportNotes").value.trim();
 
-  btn.disabled=true;
-  btn.textContent="جاري إنشاء ملف PDF...";
-
+  btn.disabled=true;btn.textContent="جاري إنشاء ملف PDF...";
   const pdfBlob=await createPDF(date,lines,notes);
 
-  if(!pdfBlob||pdfBlob.size===0){
-   throw new Error("تعذر إنشاء ملف PDF.");
-  }
-
-  if(pdfBlob.size>10*1024*1024){
-   throw new Error("حجم ملف PDF أكبر من 10 MB.");
-  }
+  if(!pdfBlob||pdfBlob.size===0)throw new Error("تعذر إنشاء ملف PDF.");
+  if(pdfBlob.size>10*1024*1024)throw new Error("حجم ملف PDF أكبر من 10 MB.");
 
   const fileName=`SALMA-${date}-${crypto.randomUUID()}.pdf`;
   uploadedPath=`${currentBranch.id}/${date}/${fileName}`;
 
   btn.textContent="جاري رفع ملف PDF إلى الإدارة...";
-
-  const {error:uploadError}=await db.storage
-   .from(BUCKET)
-   .upload(uploadedPath,pdfBlob,{
-    contentType:"application/pdf",
-    upsert:false
-   });
-
+  const {error:uploadError}=await db.storage.from(BUCKET).upload(uploadedPath,pdfBlob,{
+   contentType:"application/pdf",upsert:false
+  });
   if(uploadError)throw uploadError;
 
   const reportData={
@@ -1111,6 +768,7 @@ async function submitReport(){
    inventory_date:date,
    report_date:date,
    status:"draft",
+   management_classified_at:null,
    branch_name_snapshot:currentBranch.branch_name||currentBranch.name||"فرع",
    manager_name_snapshot:currentBranch.manager_name||"",
    manager_phone_snapshot:currentBranch.manager_phone||"",
@@ -1122,88 +780,56 @@ async function submitReport(){
   };
 
   btn.textContent="جاري حفظ بيانات التقرير...";
-
   let reportId=editingReportId;
 
   if(reportId){
-   const {error}=await db.from("inventory_reports")
-    .update(reportData)
-    .eq("id",reportId)
-    .eq("branch_id",currentBranch.id);
-
+   const {error}=await db.from("inventory_reports").update(reportData)
+    .eq("id",reportId).eq("branch_id",currentBranch.id);
    if(error)throw error;
+   reportSaved=true;
 
-   const {error:delError}=await db.from("inventory_report_items")
-    .delete().eq("report_id",reportId);
-
+   const {error:delError}=await db.from("inventory_report_items").delete().eq("report_id",reportId);
    if(delError)throw delError;
-
   }else{
-   const {data,error}=await db.from("inventory_reports")
-    .insert(reportData).select().single();
-
+   const {data,error}=await db.from("inventory_reports").insert(reportData).select().single();
    if(error)throw error;
-
    reportId=data.id;
-   newReportId=reportId;
+   reportSaved=true;
   }
 
   const {error:lineError}=await db.from("inventory_report_items")
    .insert(lines.map(x=>({...x,report_id:reportId})));
-
   if(lineError)throw lineError;
 
   const {data:updated,error:submitError}=await db.from("inventory_reports")
-   .update({
-    status:"pending",
-    submitted_at:new Date().toISOString()
-   })
-   .eq("id",reportId)
-   .eq("branch_id",currentBranch.id)
-   .select("id");
+   .update({status:"pending",submitted_at:new Date().toISOString()})
+   .eq("id",reportId).eq("branch_id",currentBranch.id).select("id");
 
   if(submitError)throw submitError;
   if(!updated?.length)throw new Error("لم يتم إرسال التقرير. تحقق من صلاحيات قاعدة البيانات.");
 
-  /* Download the exact same uploaded Blob */
   const localUrl=URL.createObjectURL(pdfBlob);
   const a=document.createElement("a");
-  a.href=localUrl;
-  a.download=fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href=localUrl;a.download=fileName;
+  document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(localUrl),30000);
 
   editingReportId=null;
   el("reportNotes").value="";
   el("inventoryDate").value=today;
-
-  recipientUnlocked=false;
-  disburserUnlocked=false;
+  recipientUnlocked=false;disburserUnlocked=false;
   applyLocks();
 
-  message(
-   "submitMessage",
-   "تم إنشاء التقرير ورفعه للإدارة بنجاح، وتم تنزيل نسخة PDF على جهازك.",
-   true
-  );
-
+  message("submitMessage","تم إنشاء التقرير ورفعه للإدارة بنجاح، وتم تنزيل نسخة PDF على جهازك.",true);
   await loadCatalog();
   await loadHistory();
 
  }catch(e){
   console.error(e);
-
-  /* Remove uploaded file if the report could not be completed */
-  if(uploadedPath){
-   try{
-    await db.storage.from(BUCKET).remove([uploadedPath]);
-   }catch(cleanupError){
-    console.error("PDF cleanup error:",cleanupError);
-   }
+  if(uploadedPath&&!reportSaved){
+   try{await db.storage.from(BUCKET).remove([uploadedPath]);}
+   catch(cleanupError){console.error("PDF cleanup error:",cleanupError);}
   }
-
   message("submitMessage","تعذر إرسال التقرير: "+(e.message||"حدث خطأ غير معروف."));
  }finally{
   btn.disabled=false;
@@ -1212,48 +838,24 @@ async function submitReport(){
 }
 
 /* HISTORY */
-
 function statusText(status){
- return ({
-  draft:"مسودة",
-  pending:"قيد المراجعة",
-  approved:"معتمد",
-  rejected:"مرفوض"
- })[status]||status;
+ return ({draft:"مسودة",pending:"قيد المراجعة",approved:"معتمد",rejected:"مرفوض"})[status]||status;
 }
-
 async function loadHistory(){
  const area=el("historyArea");
  area.textContent="جاري تحميل التقارير...";
-
  const {data,error}=await db.from("inventory_reports")
-  .select("*")
-  .eq("branch_id",currentBranch.id)
-  .order("created_at",{ascending:false});
-
- if(error){
-  area.textContent=error.message;
-  return;
- }
-
+  .select("*").eq("branch_id",currentBranch.id).order("created_at",{ascending:false});
+ if(error){area.textContent=error.message;return;}
  area.innerHTML="";
-
- if(!data?.length){
-  area.textContent="لا توجد تقارير سابقة.";
-  return;
- }
+ if(!data?.length){area.textContent="لا توجد تقارير سابقة.";return;}
 
  for(const report of data){
-  const box=document.createElement("div");
-  box.className="report-card";
-
+  const box=document.createElement("div");box.className="report-card";
   const title=document.createElement("h3");
   title.textContent="تقرير "+(report.inventory_date||report.report_date||"-");
-
   const status=document.createElement("span");
-  status.className="badge "+report.status;
-  status.textContent=statusText(report.status);
-
+  status.className="badge "+report.status;status.textContent=statusText(report.status);
   box.append(title,status);
 
   if(report.pdf_path){
@@ -1263,117 +865,75 @@ async function loadHistory(){
    pdfButton.onclick=()=>openPDF(report.pdf_path);
    box.appendChild(pdfButton);
   }
-
   if(report.notes){
    const notes=document.createElement("p");
-   notes.textContent="ملاحظات: "+report.notes;
-   box.append(notes);
+   notes.textContent="ملاحظات: "+report.notes;box.append(notes);
   }
-
   if(report.rejection_reason){
    const reason=document.createElement("div");
-   reason.className="notice";
-   reason.textContent="سبب الرفض: "+report.rejection_reason;
+   reason.className="notice";reason.textContent="سبب الرفض: "+report.rejection_reason;
    box.append(reason);
   }
-
   if(report.status==="rejected"||report.status==="draft"){
    const edit=document.createElement("button");
-   edit.className="btn";
-   edit.textContent="تعديل التقرير";
-   edit.onclick=()=>editReport(report.id);
-   box.append(edit);
+   edit.className="btn";edit.textContent="تعديل التقرير";
+   edit.onclick=()=>editReport(report.id);box.append(edit);
   }
-
   const details=document.createElement("button");
-  details.className="btn secondary";
-  details.textContent="عرض التفاصيل";
+  details.className="btn secondary";details.textContent="عرض التفاصيل";
   details.onclick=()=>showReportDetails(report.id,box);
-  box.append(details);
-
-  area.append(box);
+  box.append(details);area.append(box);
  }
 }
-
 async function openPDF(path){
  try{
   const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,300);
   if(error)throw error;
   window.open(data.signedUrl,"_blank","noopener");
- }catch(e){
-  alert("تعذر فتح ملف PDF: "+e.message);
- }
+ }catch(e){alert("تعذر فتح ملف PDF: "+e.message);}
 }
-
 async function showReportDetails(id,box){
  const old=box.querySelector(".report-details");
- if(old){
-  old.remove();
-  return;
- }
-
+ if(old){old.remove();return;}
  const {data,error}=await db.from("inventory_report_items")
   .select("*").eq("report_id",id).order("sort_order");
-
  if(error)return alert(error.message);
-
- const table=document.createElement("div");
- table.className="report-details";
-
+ const table=document.createElement("div");table.className="report-details";
  (data||[]).forEach(line=>{
-  const row=document.createElement("div");
-  row.className="report-card";
-
+  const row=document.createElement("div");row.className="report-card";
   row.textContent=
    line.category_name_snapshot+" | "+line.item_name_snapshot+
    " | المستلم: "+line.quantity_received+
    " | الجديد: "+line.quantity_new+
    " | المسلم: "+line.quantity_disbursed+
    " | المتبقي: "+(safeNumber(line.quantity_received)+safeNumber(line.quantity_new)-safeNumber(line.quantity_disbursed));
-
   table.append(row);
  });
-
  box.append(table);
 }
-
 async function editReport(id){
  const {data:report,error}=await db.from("inventory_reports")
-  .select("*").eq("id",id)
-  .eq("branch_id",currentBranch.id).single();
-
+  .select("*").eq("id",id).eq("branch_id",currentBranch.id).single();
  if(error)return alert(error.message);
-
- if(!["rejected","draft"].includes(report.status)){
+ if(!["rejected","draft"].includes(report.status))
   return alert("لا يمكن تعديل هذا التقرير.");
- }
 
  const {data:lines,error:lineError}=await db.from("inventory_report_items")
   .select("*").eq("report_id",id);
-
  if(lineError)return alert(lineError.message);
 
  editingReportId=id;
-
  el("inventoryDate").value=report.inventory_date;
  el("reportNotes").value=report.notes||"";
-
- recipientUnlocked=true;
- disburserUnlocked=true;
-
+ recipientUnlocked=true;disburserUnlocked=true;
  renderCatalog(lines||[]);
  showTab("inventory",document.querySelector(".nav-btn"));
-
  message("submitMessage","أنت تعدّل تقريرًا سابقًا. بعد الإرسال سيعود للمراجعة.");
 }
 
 db.auth.onAuthStateChange(event=>{
- if(event==="SIGNED_OUT"){
-  currentUser=null;
-  currentBranch=null;
- }
+ if(event==="SIGNED_OUT"){currentUser=null;currentBranch=null;}
 });
-
 restoreSession();
 </script>
 </body>
